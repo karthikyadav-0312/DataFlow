@@ -1,0 +1,601 @@
+Order_ID,Order_Date,Customer_Segment,Region,Category,Sub_Category,Sales,Quantity,Discount,Profit,Shipping_Mode
+ORD-1000,2025-03-29,Consumer,Asia Pacific,Office Supplies,Art,280.38,5,0.1,58.35,Same Day
+ORD-1001,2025-10-04,Consumer,,Office Supplies,Paper,283.9,5,0.05,117.29,Same Day
+ORD-1002,2025-07-07,Small Business,Latin America,Furniture,Tables,770.7,5,0.15,127.06,First Class
+ORD-1003,2025-11-03,Home Office,Asia Pacific,Furniture,Tables,1126.56,7,0.3,-133.6,Standard Class
+ORD-1004,2025-02-22,Corporate,Europe,Technology,Accessories,1328.36,2,0.15,249.7,Same Day
+ORD-1005,2025-02-19,Small Business,Latin America,Office Supplies,Art,296.24,7,0.15,-38.32,Same Day
+ORD-1006,2025-02-13,Corporate,Europe,Furniture,Tables,1366.45,6,0.3,-364.59,Second Class
+ORD-1007,2025-12-04,Home Office,Middle East,Furniture,Desks,961.36,6,0.3,-316.91,Standard Class
+ORD-1008,2025-12-11,Home Office,North America,Furniture,Chairs,1102.42,4,0.15,-72.15,Standard Class
+ORD-1009,2025-09-18,Corporate,Asia Pacific,Technology,Monitors,2976.67,8,0.1,823.96,First Class
+ORD-1010,2025-04-09,Small Business,Middle East,Furniture,Chairs,1385.63,4,0.0,67.26,Same Day
+ORD-1011,2025-08-06,Home Office,Middle East,Furniture,Bookcases,840.91,3,0.0,364.14,First Class
+ORD-1012,2025-03-04,Small Business,Asia Pacific,Furniture,Bookcases,1111.3,3,0.0,-92.76,First Class
+ORD-1013,2025-01-29,Small Business,Asia Pacific,Technology,Monitors,3248.04,5,0.15,-1.38,Standard Class
+ORD-1014,2025-05-14,Small Business,Middle East,Office Supplies,Binders,140.16,3,0.3,-9.68,Same Day
+ORD-1015,2025-10-10,Corporate,North America,Furniture,Tables,594.44,3,0.05,37.91,Standard Class
+ORD-1016,2025-08-22,Small Business,Asia Pacific,Technology,Laptops,1192.42,3,0.3,-193.37,Same Day
+ORD-1017,2025-10-22,Corporate,Latin America,Office Supplies,Binders,274.61,6,0.0,-30.5,First Class
+ORD-1018,2025-08-12,Consumer,Middle East,Technology,Laptops,447.06,1,0.0,194.9,Standard Class
+ORD-1019,2025-07-22,Small Business,Latin America,Office Supplies,Paper,79.26,2,0.2,7.41,First Class
+ORD-1020,2025-07-20,Small Business,North America,Technology,Accessories,3014.36,6,0.2,-195.67,First Class
+ORD-1021,2025-05-27,Small Business,,Furniture,Desks,1518.73,5,0.1,389.61,Same Day
+ORD-1022,2025-05-31,Home Office,Asia Pacific,Office Supplies,Art,45.49,1,0.0,7.31,Second Class
+ORD-1023,2025-01-02,Consumer,North America,Furniture,Bookcases,1327.52,7,0.15,583.18,Same Day
+ORD-1024,2025-10-31,Small Business,Asia Pacific,Furniture,Desks,1670.9,5,0.2,-442.93,First Class
+ORD-1025,2025-09-11,Home Office,Latin America,Furniture,Desks,168.42,1,0.15,-8.93,Same Day
+ORD-1026,2025-07-27,Consumer,Asia Pacific,Furniture,Chairs,529.18,3,0.0,-28.32,Standard Class
+ORD-1027,2025-05-08,Consumer,Asia Pacific,Technology,Monitors,333.25,1,0.3,-4.69,Same Day
+ORD-1028,2025-01-27,Corporate,Asia Pacific,Office Supplies,Binders,162.69,6,0.3,14.29,Standard Class
+ORD-1029,2025-07-11,Consumer,Asia Pacific,Furniture,Chairs,914.77,4,0.0,259.31,Same Day
+ORD-1030,2025-02-06,Small Business,North America,Technology,Monitors,2204.15,4,0.3,135.97,Standard Class
+ORD-1031,2025-09-13,Home Office,North America,Technology,Smartphones,3601.19,5,0.1,-377.38,Same Day
+ORD-1032,2025-05-07,Home Office,Europe,Furniture,Chairs,512.97,2,0.3,-47.95,Second Class
+ORD-1033,2025-09-04,Corporate,Europe,Furniture,Tables,212.57,1,0.0,58.53,First Class
+ORD-1034,2025-11-17,Small Business,Latin America,Furniture,Chairs,1263.61,8,0.2,-439.32,Same Day
+ORD-1035,2025-06-02,Corporate,Asia Pacific,Furniture,Desks,2135.98,6,0.15,-285.0,First Class
+ORD-1036,2025-04-11,Consumer,Asia Pacific,Furniture,Chairs,2346.18,6,0.05,0.35,Same Day
+ORD-1037,2025-12-16,Home Office,Latin America,Technology,Monitors,2119.32,4,0.15,-209.37,First Class
+ORD-1038,2025-04-02,Corporate,Asia Pacific,Office Supplies,Art,226.11,4,0.2,-6.43,First Class
+ORD-1039,2025-02-27,Corporate,North America,Furniture,Chairs,315.58,2,0.2,-49.63,Standard Class
+ORD-1040,2025-09-29,Consumer,North America,Office Supplies,Paper,179.93,8,0.3,-48.17,First Class
+ORD-1041,2025-03-27,Consumer,Middle East,Office Supplies,Storage,223.02,6,0.2,-53.19,Standard Class
+ORD-1042,2025-12-07,Home Office,Europe,Furniture,Desks,1303.19,5,0.0,570.41,Same Day
+ORD-1043,2025-06-29,Home Office,Europe,Technology,Smartphones,2458.85,6,0.2,-179.17,Second Class
+ORD-1044,2025-06-09,Home Office,Europe,Furniture,Bookcases,646.66,2,0.0,168.38,Same Day
+ORD-1045,2025-03-06,Consumer,Asia Pacific,Furniture,Bookcases,1204.08,4,0.0,213.57,Same Day
+ORD-1046,2025-08-30,Home Office,,Furniture,Bookcases,621.04,4,0.2,-189.2,First Class
+ORD-1047,2025-07-15,Corporate,North America,Technology,Smartphones,4692.56,8,0.2,-1593.25,Standard Class
+ORD-1048,2025-12-23,Consumer,Latin America,Furniture,Chairs,445.86,3,0.2,-72.2,Same Day
+ORD-1049,2025-09-25,Consumer,Middle East,Office Supplies,Storage,113.14,3,0.15,35.74,First Class
+ORD-1050,2025-12-08,Consumer,North America,Technology,Accessories,329.44,1,0.1,128.99,First Class
+ORD-1051,2025-07-25,Home Office,Latin America,Office Supplies,Storage,238.6,4,0.15,85.49,Same Day
+ORD-1052,2025-02-22,Home Office,Middle East,Office Supplies,Paper,179.4,7,0.2,-14.15,Same Day
+ORD-1053,2025-06-12,Home Office,Middle East,Technology,Accessories,2238.95,5,0.2,-725.64,Standard Class
+ORD-1054,2025-06-17,Corporate,Middle East,Office Supplies,Binders,99.06,2,0.15,34.89,Standard Class
+ORD-1055,2025-11-17,Corporate,Middle East,Furniture,Bookcases,375.0,2,0.05,-37.16,Same Day
+ORD-1056,2025-12-30,Corporate,Asia Pacific,Technology,Accessories,4255.89,7,0.0,255.91,First Class
+ORD-1057,2025-08-08,Corporate,,Office Supplies,Paper,59.21,2,0.1,8.62,Second Class
+ORD-1058,2025-11-08,Consumer,Latin America,Technology,Accessories,652.11,1,0.0,-4.89,Second Class
+ORD-1059,2025-07-22,Small Business,Middle East,Technology,Smartphones,1358.4,2,0.15,249.41,Standard Class
+ORD-1060,2025-02-23,Corporate,North America,Office Supplies,Binders,204.07,4,0.0,46.45,First Class
+ORD-1061,2025-01-08,Corporate,Latin America,Office Supplies,Storage,178.97,3,0.15,-20.63,Same Day
+ORD-1062,2025-05-25,Consumer,Asia Pacific,Furniture,Desks,570.36,2,0.15,-58.95,Standard Class
+ORD-1063,2025-09-13,Consumer,Europe,Technology,Monitors,1908.78,5,0.15,-133.78,First Class
+ORD-1064,2025-10-16,Corporate,,Technology,Smartphones,1041.18,2,0.3,-343.23,Standard Class
+ORD-1065,2025-10-10,Consumer,Asia Pacific,Furniture,Desks,1950.22,7,0.0,584.57,Standard Class
+ORD-1066,2025-07-16,Home Office,Latin America,Technology,Smartphones,343.13,1,0.1,-48.65,Standard Class
+ORD-1067,2025-03-19,Consumer,Middle East,Furniture,Bookcases,1498.73,5,0.2,-13.96,Second Class
+ORD-1068,2025-12-14,Home Office,Europe,Technology,Accessories,1670.31,5,0.2,75.5,Same Day
+ORD-1069,2025-02-23,Small Business,North America,Office Supplies,Paper,93.01,2,0.05,32.44,Standard Class
+ORD-1070,2025-12-07,Corporate,Middle East,Furniture,Tables,1011.71,3,0.0,139.64,Second Class
+ORD-1071,2025-10-13,Home Office,Europe,Office Supplies,Binders,270.28,7,0.3,24.65,First Class
+ORD-1072,2025-02-20,Consumer,Europe,Office Supplies,Binders,88.55,2,0.15,10.67,Standard Class
+ORD-1073,2025-09-19,Consumer,Europe,Technology,Monitors,1117.2,2,0.0,5.53,Second Class
+ORD-1074,2025-01-08,Small Business,Asia Pacific,Technology,Smartphones,1171.45,3,0.1,-122.4,Same Day
+ORD-1075,2025-10-04,Consumer,Asia Pacific,Technology,Accessories,4104.3,8,0.1,1780.72,Second Class
+ORD-1076,2025-03-19,Corporate,Europe,Furniture,Chairs,1564.3,6,0.2,-171.31,Standard Class
+ORD-1077,2025-11-15,Small Business,Asia Pacific,Office Supplies,Storage,98.34,2,0.0,25.83,Standard Class
+ORD-1078,2025-01-28,Home Office,Europe,Technology,Smartphones,1427.34,4,0.0,297.41,Second Class
+ORD-1079,2025-08-27,Small Business,Asia Pacific,Furniture,Chairs,301.88,2,0.3,-87.57,Standard Class
+ORD-1080,2025-07-21,Home Office,Latin America,Furniture,Tables,1534.79,6,0.1,-133.65,Standard Class
+ORD-1081,2025-03-09,Corporate,North America,Technology,Accessories,3305.95,6,0.05,-33.29,First Class
+ORD-1082,2025-08-24,Home Office,North America,Technology,Laptops,987.48,2,0.15,199.57,Second Class
+ORD-1083,2025-08-17,Consumer,Middle East,Technology,Laptops,3237.12,6,0.15,623.04,Standard Class
+ORD-1084,2025-09-04,Home Office,North America,Technology,Smartphones,1735.48,5,0.3,-226.46,First Class
+ORD-1085,2025-01-04,Home Office,Asia Pacific,Office Supplies,Art,305.49,5,0.15,118.52,Second Class
+ORD-1086,2025-06-22,Small Business,Europe,Furniture,Chairs,1507.28,6,0.3,102.83,Standard Class
+ORD-1087,2025-03-31,Corporate,North America,Furniture,Tables,1489.17,6,0.15,230.18,Same Day
+ORD-1088,2025-01-10,Consumer,Europe,Furniture,Chairs,2329.04,6,0.1,98.72,First Class
+ORD-1089,2025-09-30,Consumer,North America,Furniture,Desks,581.21,2,0.2,-180.44,First Class
+ORD-1090,2025-11-30,Consumer,Latin America,Office Supplies,Art,234.09,6,0.1,95.44,Same Day
+ORD-1091,2025-11-16,Consumer,Latin America,Office Supplies,Storage,75.97,2,0.15,30.83,Same Day
+ORD-1092,2025-03-19,Corporate,Asia Pacific,Office Supplies,Storage,221.13,5,0.3,4.71,Second Class
+ORD-1093,2025-05-05,Corporate,Asia Pacific,Technology,Laptops,1306.15,2,0.0,158.27,Standard Class
+ORD-1094,2025-04-14,Small Business,Middle East,Office Supplies,Binders,267.52,7,0.0,104.26,First Class
+ORD-1095,2025-01-15,Home Office,Latin America,Office Supplies,Binders,179.1,6,0.3,-3.81,Standard Class
+ORD-1096,2025-10-16,Corporate,Middle East,Technology,Monitors,3808.92,6,0.1,-224.71,Same Day
+ORD-1097,2025-12-31,Small Business,Latin America,Furniture,Tables,665.78,2,0.2,-130.53,Same Day
+ORD-1098,2025-04-05,Home Office,Asia Pacific,Office Supplies,Storage,316.16,8,0.2,-52.47,First Class
+ORD-1099,2025-10-29,Home Office,Europe,Furniture,Bookcases,965.69,3,0.2,78.78,Same Day
+ORD-1100,2025-12-22,Small Business,Asia Pacific,Furniture,Chairs,1135.22,8,0.3,-266.54,Same Day
+ORD-1101,2025-01-29,Corporate,Asia Pacific,Technology,Monitors,3309.64,5,0.05,247.1,Same Day
+ORD-1102,2025-01-01,Home Office,North America,Technology,Smartphones,1113.16,3,0.0,490.8,Second Class
+ORD-1103,2025-04-27,Corporate,North America,Office Supplies,Binders,286.01,8,0.2,-4.32,Standard Class
+ORD-1104,2025-12-13,Consumer,Asia Pacific,Office Supplies,Binders,263.98,4,0.0,106.59,Same Day
+ORD-1105,2025-12-10,Consumer,Middle East,Office Supplies,Binders,123.11,4,0.1,-5.44,Standard Class
+ORD-1106,2025-03-25,Consumer,North America,Technology,Accessories,890.29,3,0.3,-226.4,Standard Class
+ORD-1107,2025-07-30,Corporate,Asia Pacific,Furniture,Tables,722.33,4,0.2,-155.43,Same Day
+ORD-1108,2025-03-19,Home Office,North America,Furniture,Chairs,223.1,1,0.2,5.9,First Class
+ORD-1109,2025-09-21,Consumer,Latin America,Furniture,Tables,1567.23,6,0.15,232.27,First Class
+ORD-1110,2025-10-15,Corporate,Latin America,Office Supplies,Binders,303.34,8,0.05,71.71,First Class
+ORD-1111,2025-11-24,Corporate,Middle East,Technology,Monitors,424.88,1,0.0,-4.82,Standard Class
+ORD-1112,2025-06-14,Corporate,Asia Pacific,Office Supplies,Storage,153.15,3,0.1,-1.09,Standard Class
+ORD-1113,2025-04-22,Consumer,Asia Pacific,Furniture,Bookcases,1187.53,7,0.05,-117.2,First Class
+ORD-1114,2025-07-14,Home Office,Europe,Technology,Monitors,1454.94,2,0.05,327.15,First Class
+ORD-1115,2025-12-08,Small Business,Europe,Technology,Laptops,2077.17,6,0.3,77.85,Same Day
+ORD-1116,2025-07-28,Corporate,Asia Pacific,Technology,Smartphones,4092.14,6,0.1,1350.05,Standard Class
+ORD-1117,2025-01-29,Consumer,Europe,Furniture,Chairs,213.32,1,0.0,74.87,Second Class
+ORD-1118,2025-01-17,Consumer,Europe,Office Supplies,Storage,143.28,3,0.3,-42.56,Standard Class
+ORD-1119,2025-06-17,Corporate,Asia Pacific,Furniture,Tables,569.68,4,0.2,-164.3,Same Day
+ORD-1120,2025-02-15,Small Business,Europe,Technology,Laptops,3646.26,5,0.05,369.23,Second Class
+ORD-1121,2025-10-23,Home Office,Asia Pacific,Furniture,Bookcases,179.86,1,0.1,56.22,Same Day
+ORD-1122,2025-11-08,Consumer,Middle East,Technology,Accessories,4944.91,7,0.1,435.1,Second Class
+ORD-1123,2025-07-20,Corporate,Asia Pacific,Office Supplies,Art,175.57,3,0.1,62.83,Second Class
+ORD-1124,2025-02-08,Home Office,North America,Technology,Laptops,519.33,1,0.0,141.75,First Class
+ORD-1125,2025-02-13,Home Office,Middle East,Furniture,Chairs,1499.8,4,0.15,-220.24,First Class
+ORD-1126,2025-09-21,Home Office,Asia Pacific,Technology,Laptops,623.99,1,0.05,101.57,Standard Class
+ORD-1127,2025-05-23,Home Office,Latin America,Technology,Accessories,2206.5,5,0.3,201.36,Second Class
+ORD-1128,2025-09-27,Home Office,Europe,Technology,Laptops,1151.76,2,0.05,517.85,Standard Class
+ORD-1129,2025-04-13,Consumer,Latin America,Office Supplies,Storage,132.69,3,0.05,43.42,Second Class
+ORD-1130,2025-07-02,Home Office,Europe,Office Supplies,Art,84.93,3,0.15,-8.82,Same Day
+ORD-1131,2025-01-16,Consumer,North America,Office Supplies,Binders,413.52,8,0.0,102.14,Second Class
+ORD-1132,2025-10-01,Small Business,Middle East,Furniture,Tables,2609.95,7,0.1,-358.19,Same Day
+ORD-1133,2025-08-24,Consumer,Middle East,Office Supplies,Binders,212.81,7,0.3,-1.01,Same Day
+ORD-1134,2025-01-03,Consumer,North America,Office Supplies,Storage,64.93,2,0.3,-10.41,Second Class
+ORD-1135,2025-03-14,Home Office,,Furniture,Tables,909.12,4,0.05,-113.41,Standard Class
+ORD-1136,2025-07-17,Home Office,Latin America,Technology,Monitors,2680.65,4,0.15,881.38,Same Day
+ORD-1137,2025-02-28,Small Business,Latin America,Office Supplies,Paper,487.9,8,0.1,216.39,Same Day
+ORD-1138,2025-08-06,Consumer,North America,Technology,Accessories,3485.61,6,0.2,-1031.21,Standard Class
+ORD-1139,2025-04-09,Small Business,North America,Furniture,Bookcases,2213.19,8,0.3,-147.4,Second Class
+ORD-1140,2025-06-09,Home Office,Asia Pacific,Technology,Laptops,1624.64,3,0.05,235.1,Second Class
+ORD-1141,2025-11-19,Home Office,North America,Technology,Monitors,3042.53,5,0.0,602.58,Same Day
+ORD-1142,2025-09-18,Home Office,North America,Technology,Laptops,2210.51,3,0.0,-284.6,First Class
+ORD-1143,2025-11-12,Small Business,Middle East,Furniture,Desks,690.01,4,0.3,-16.88,Standard Class
+ORD-1144,2025-11-19,Small Business,Europe,Technology,Laptops,532.09,1,0.05,73.62,Same Day
+ORD-1145,2025-12-19,Home Office,Latin America,Furniture,Desks,596.24,3,0.2,27.06,First Class
+ORD-1146,2025-01-07,Consumer,Latin America,Technology,Laptops,1584.6,3,0.2,-69.62,First Class
+ORD-1147,2025-06-07,Home Office,Middle East,Technology,Smartphones,675.13,1,0.1,-99.19,First Class
+ORD-1148,2025-02-15,Home Office,Middle East,Furniture,Desks,536.3,2,0.3,-125.27,Standard Class
+ORD-1149,2025-03-15,Consumer,Asia Pacific,Technology,Laptops,4779.13,8,0.05,831.53,Same Day
+ORD-1150,2025-12-18,Small Business,Latin America,Furniture,Bookcases,762.83,4,0.15,230.54,Second Class
+ORD-1151,2025-04-30,Home Office,Europe,Office Supplies,Art,26.32,1,0.15,5.25,Second Class
+ORD-1152,2025-01-07,Consumer,Latin America,Furniture,Tables,1904.89,8,0.2,-111.61,First Class
+ORD-1153,2025-10-12,Small Business,Europe,Technology,Smartphones,2771.95,7,0.1,-414.08,Standard Class
+ORD-1154,2025-01-22,Home Office,Latin America,Office Supplies,Storage,46.82,1,0.2,-11.74,First Class
+ORD-1155,2025-03-25,Corporate,Middle East,Office Supplies,Storage,149.82,6,0.15,43.26,First Class
+ORD-1156,2025-06-12,Small Business,Middle East,Technology,Laptops,1397.57,3,0.1,540.1,Standard Class
+ORD-1157,2025-05-25,Consumer,North America,Technology,Monitors,2822.86,4,0.05,378.05,Standard Class
+ORD-1158,2025-01-24,Small Business,Middle East,Office Supplies,Binders,350.46,6,0.05,79.11,Second Class
+ORD-1159,2025-08-16,Consumer,Latin America,Office Supplies,Art,168.33,6,0.0,35.18,Second Class
+ORD-1160,2025-03-05,Consumer,Asia Pacific,Technology,Monitors,2955.07,7,0.3,-676.57,Standard Class
+ORD-1161,2025-08-05,Consumer,Middle East,Technology,Smartphones,3149.65,6,0.05,661.47,Same Day
+ORD-1162,2025-02-15,Small Business,North America,Furniture,Chairs,2211.4,8,0.1,-192.48,First Class
+ORD-1163,2025-01-02,Consumer,North America,Furniture,Tables,918.53,4,0.15,289.78,Standard Class
+ORD-1164,2025-06-23,Corporate,Europe,Technology,Laptops,4338.81,6,0.0,280.64,Second Class
+ORD-1165,2025-09-19,Consumer,North America,Office Supplies,Paper,55.42,2,0.15,12.85,First Class
+ORD-1166,2025-11-14,Home Office,Latin America,Office Supplies,Art,65.69,1,0.05,27.49,First Class
+ORD-1167,2025-05-07,Consumer,Asia Pacific,Office Supplies,Binders,133.45,3,0.15,27.82,Same Day
+ORD-1168,2025-08-31,Corporate,Middle East,Furniture,Tables,546.05,3,0.05,-0.95,First Class
+ORD-1169,2025-10-27,Corporate,Asia Pacific,Office Supplies,Paper,115.24,4,0.2,0.62,Second Class
+ORD-1170,2025-08-31,Home Office,Europe,Furniture,Bookcases,2155.16,6,0.2,191.07,Standard Class
+ORD-1171,2025-01-24,Small Business,Europe,Technology,Smartphones,5117.17,7,0.0,-232.75,Standard Class
+ORD-1172,2025-12-20,Small Business,Middle East,Furniture,Desks,1571.05,4,0.05,309.82,Same Day
+ORD-1173,2025-09-25,Home Office,Middle East,Furniture,Bookcases,494.65,2,0.15,7.96,Standard Class
+ORD-1174,2025-01-14,Corporate,Europe,Furniture,Desks,1055.91,5,0.0,295.12,Second Class
+ORD-1175,2025-03-25,Corporate,North America,Office Supplies,Storage,173.81,5,0.3,-41.5,First Class
+ORD-1176,2025-06-13,Consumer,North America,Furniture,Chairs,1324.77,3,0.0,6.46,First Class
+ORD-1177,2025-11-28,Corporate,Europe,Office Supplies,Binders,89.02,3,0.05,-4.29,Standard Class
+ORD-1178,2025-05-01,Home Office,Latin America,Technology,Laptops,2824.38,4,0.1,4.28,Standard Class
+ORD-1179,2025-09-08,Consumer,Latin America,Office Supplies,Storage,199.68,4,0.2,-6.5,Same Day
+ORD-1180,2025-07-17,Consumer,Asia Pacific,Furniture,Tables,642.14,2,0.0,264.54,Standard Class
+ORD-1181,2025-08-04,Home Office,Europe,Office Supplies,Storage,53.73,1,0.0,14.13,First Class
+ORD-1182,2025-06-27,Home Office,Asia Pacific,Furniture,Tables,420.47,1,0.05,83.28,Same Day
+ORD-1183,2025-12-07,Consumer,Europe,Furniture,Desks,1272.44,7,0.3,-41.86,First Class
+ORD-1184,2025-04-24,Corporate,Europe,Technology,Monitors,3800.91,6,0.2,-893.64,Standard Class
+ORD-1185,2025-01-01,Home Office,North America,Furniture,Desks,1283.5,7,0.0,524.4,First Class
+ORD-1186,2025-06-10,Consumer,North America,Furniture,Chairs,2135.85,8,0.2,-412.52,Standard Class
+ORD-1187,2025-04-12,Home Office,Latin America,Technology,Laptops,1831.6,5,0.2,-551.13,Second Class
+ORD-1188,2025-08-01,Home Office,North America,Furniture,Tables,1311.14,5,0.0,486.88,Standard Class
+ORD-1189,2025-10-18,Small Business,North America,Furniture,Bookcases,1565.85,7,0.2,-161.56,Second Class
+ORD-1190,2025-10-09,Small Business,Middle East,Furniture,Bookcases,738.59,3,0.3,-6.13,Same Day
+ORD-1191,2025-10-27,Small Business,Middle East,Furniture,Tables,1276.11,4,0.2,-384.09,First Class
+ORD-1192,2025-04-17,Home Office,Middle East,Office Supplies,Art,298.23,7,0.3,-8.36,Same Day
+ORD-1193,2025-10-02,Corporate,Middle East,Office Supplies,Storage,227.23,4,0.0,17.73,Second Class
+ORD-1194,2025-05-16,Small Business,Asia Pacific,Technology,Monitors,2918.48,8,0.2,-617.9,Second Class
+ORD-1195,2025-03-15,Home Office,Latin America,Furniture,Tables,887.2,2,0.0,305.11,Standard Class
+ORD-1196,2025-09-20,Corporate,Latin America,Office Supplies,Binders,370.73,7,0.0,1.46,Standard Class
+ORD-1197,2025-01-26,Consumer,Latin America,Technology,Smartphones,1992.56,7,0.1,463.85,First Class
+ORD-1198,2025-12-13,Consumer,Europe,Furniture,Desks,811.92,2,0.0,316.66,Same Day
+ORD-1199,2025-08-30,Consumer,Latin America,Furniture,Desks,743.4,3,0.15,186.24,First Class
+ORD-1200,2025-05-23,Home Office,Middle East,Technology,Accessories,2086.51,4,0.05,357.24,Same Day
+ORD-1201,2025-09-15,Small Business,North America,Office Supplies,Art,112.01,3,0.05,25.67,First Class
+ORD-1202,2025-10-07,Small Business,Asia Pacific,Office Supplies,Storage,85.46,2,0.1,10.04,Second Class
+ORD-1203,2025-12-19,Small Business,Middle East,Office Supplies,Art,74.83,2,0.3,-16.96,First Class
+ORD-1204,2025-05-10,Small Business,Latin America,Technology,Monitors,436.56,1,0.1,96.17,Standard Class
+ORD-1205,2025-09-16,Corporate,Europe,Office Supplies,Art,189.29,5,0.3,-8.32,Second Class
+ORD-1206,2025-09-21,Corporate,Latin America,Furniture,Bookcases,1044.28,4,0.05,467.09,Same Day
+ORD-1207,2025-06-07,Consumer,Europe,Furniture,Desks,1398.46,5,0.2,-14.44,First Class
+ORD-1208,2025-04-14,Corporate,Asia Pacific,Technology,Monitors,1870.23,4,0.15,148.71,Standard Class
+ORD-1209,2025-09-29,Small Business,North America,Technology,Laptops,1732.8,6,0.2,-406.04,Second Class
+ORD-1210,2025-09-15,Home Office,Middle East,Furniture,Chairs,1317.64,6,0.15,10.37,Standard Class
+ORD-1211,2025-05-23,Corporate,Asia Pacific,Technology,Laptops,1381.07,3,0.1,163.41,Same Day
+ORD-1212,2025-06-07,Small Business,Asia Pacific,Technology,Monitors,1318.6,2,0.15,-105.73,Second Class
+ORD-1213,2025-06-12,Corporate,Middle East,Furniture,Tables,2118.2,6,0.1,69.49,First Class
+ORD-1214,2025-09-10,Corporate,North America,Furniture,Bookcases,620.61,2,0.3,-38.21,Standard Class
+ORD-1215,2025-01-25,Consumer,Asia Pacific,Office Supplies,Paper,47.27,1,0.3,1.1,Standard Class
+ORD-1216,2025-10-15,Small Business,Latin America,Furniture,Desks,1492.35,5,0.05,-15.62,Same Day
+ORD-1217,2025-02-12,Corporate,Middle East,Technology,Accessories,2716.05,6,0.15,-235.21,Second Class
+ORD-1218,2025-06-27,Consumer,Asia Pacific,Office Supplies,Binders,332.86,7,0.1,-11.63,First Class
+ORD-1219,2025-09-20,Small Business,Asia Pacific,Office Supplies,Storage,223.71,7,0.1,-23.54,Same Day
+ORD-1220,2025-05-04,Corporate,Latin America,Technology,Monitors,1720.64,4,0.0,-30.14,First Class
+ORD-1221,2025-04-02,Corporate,Asia Pacific,Furniture,Bookcases,1216.86,5,0.15,295.02,Second Class
+ORD-1222,2025-09-03,Corporate,Middle East,Office Supplies,Storage,246.43,5,0.3,-58.68,First Class
+ORD-1223,2025-08-30,Consumer,Europe,Technology,Smartphones,2719.18,7,0.05,601.94,Standard Class
+ORD-1224,2025-07-10,Consumer,Asia Pacific,Technology,Smartphones,1344.41,5,0.2,-245.85,Same Day
+ORD-1225,2025-08-21,Consumer,Asia Pacific,Office Supplies,Storage,48.44,2,0.3,-9.88,Same Day
+ORD-1226,2025-05-09,Corporate,North America,Technology,Smartphones,1261.33,2,0.2,-365.89,Same Day
+ORD-1227,2025-09-04,Corporate,Asia Pacific,Technology,Laptops,634.64,2,0.05,248.18,Same Day
+ORD-1228,2025-03-10,Small Business,Asia Pacific,Office Supplies,Paper,440.1,8,0.0,-48.41,Same Day
+ORD-1229,2025-06-01,Consumer,Asia Pacific,Technology,Accessories,1335.28,5,0.2,-18.97,Standard Class
+ORD-1230,2025-01-28,Home Office,Asia Pacific,Technology,Monitors,1128.17,2,0.3,97.97,First Class
+ORD-1231,2025-12-03,Home Office,Latin America,Furniture,Chairs,1411.89,5,0.3,-450.5,Same Day
+ORD-1232,2025-06-18,Consumer,North America,Technology,Laptops,608.31,2,0.05,1.98,Second Class
+ORD-1233,2025-09-26,Consumer,Europe,Office Supplies,Paper,280.48,7,0.05,-21.0,Same Day
+ORD-1234,2025-07-02,Consumer,Europe,Office Supplies,Art,237.27,8,0.15,-29.36,Standard Class
+ORD-1235,2025-06-21,Small Business,Middle East,Office Supplies,Paper,208.88,4,0.05,86.86,First Class
+ORD-1236,2025-09-25,Consumer,North America,Furniture,Chairs,1623.2,8,0.2,27.88,First Class
+ORD-1237,2025-08-12,Home Office,Latin America,Furniture,Chairs,1055.77,5,0.3,30.51,Same Day
+ORD-1238,2025-08-01,Home Office,Middle East,Furniture,Tables,1298.35,3,0.0,-161.12,Same Day
+ORD-1239,2025-07-08,Consumer,Middle East,Office Supplies,Paper,218.17,7,0.1,12.09,Same Day
+ORD-1240,2025-05-08,Consumer,North America,Office Supplies,Binders,187.21,6,0.1,-17.55,First Class
+ORD-1241,2025-08-12,Small Business,Asia Pacific,Furniture,Tables,3031.77,8,0.0,1148.65,Second Class
+ORD-1242,2025-04-22,Consumer,Europe,Furniture,Bookcases,360.19,1,0.05,122.13,Standard Class
+ORD-1243,2025-01-20,Home Office,Europe,Furniture,Tables,350.95,2,0.05,104.39,Same Day
+ORD-1244,2025-05-12,Small Business,Middle East,Office Supplies,Binders,326.21,7,0.3,32.08,Second Class
+ORD-1245,2025-02-07,Corporate,Europe,Furniture,Bookcases,571.74,2,0.2,-199.63,Same Day
+ORD-1246,2025-12-02,Corporate,Middle East,Technology,Laptops,2424.64,4,0.0,336.02,First Class
+ORD-1247,2025-11-15,Corporate,North America,Furniture,Desks,554.92,2,0.3,-126.84,First Class
+ORD-1248,2025-06-22,Small Business,Asia Pacific,Furniture,Desks,1661.1,5,0.15,456.15,Second Class
+ORD-1249,2025-10-30,Home Office,Asia Pacific,Office Supplies,Storage,223.29,7,0.0,-3.94,Standard Class
+ORD-1250,2025-03-16,Home Office,Latin America,Furniture,Chairs,350.33,1,0.0,51.74,Standard Class
+ORD-1251,2025-04-23,Corporate,Asia Pacific,Furniture,Desks,1652.63,5,0.0,723.5,Second Class
+ORD-1252,2025-10-29,Corporate,Asia Pacific,Furniture,Chairs,2583.87,6,0.0,825.67,First Class
+ORD-1253,2025-03-11,Corporate,Latin America,Technology,Laptops,3539.51,8,0.2,-545.68,Same Day
+ORD-1254,2025-10-24,Corporate,,Furniture,Bookcases,2826.8,7,0.05,899.28,Second Class
+ORD-1255,2025-06-12,Home Office,Latin America,Technology,Accessories,3154.1,4,0.0,-342.61,Same Day
+ORD-1256,2025-10-28,Small Business,North America,Furniture,Desks,410.12,2,0.3,12.37,Same Day
+ORD-1257,2025-01-07,Corporate,Asia Pacific,Office Supplies,Art,100.18,2,0.05,5.77,First Class
+ORD-1258,2025-06-03,Small Business,Europe,Office Supplies,Paper,506.8,8,0.1,94.32,Same Day
+ORD-1259,2025-11-01,Home Office,Middle East,Furniture,Chairs,2110.79,5,0.05,-133.02,First Class
+ORD-1260,2025-11-23,Corporate,Latin America,Technology,Laptops,3318.44,8,0.15,-270.59,First Class
+ORD-1261,2025-01-17,Corporate,North America,Technology,Laptops,2736.43,8,0.2,-460.29,Second Class
+ORD-1262,2025-03-07,Corporate,North America,Furniture,Tables,585.75,2,0.0,-38.32,Second Class
+ORD-1263,2025-05-18,Home Office,Asia Pacific,Office Supplies,Storage,199.85,7,0.3,0.83,Same Day
+ORD-1264,2025-03-20,Corporate,Middle East,Office Supplies,Binders,28.2,1,0.2,-5.68,Same Day
+ORD-1265,2025-09-05,Corporate,Europe,Furniture,Bookcases,1645.25,5,0.0,494.3,First Class
+ORD-1266,2025-07-16,Home Office,Europe,Technology,Smartphones,1321.95,4,0.1,322.65,First Class
+ORD-1267,2025-02-16,Home Office,North America,Furniture,Desks,2672.64,8,0.15,525.32,Same Day
+ORD-1268,2025-12-31,Home Office,Asia Pacific,Furniture,Desks,566.37,2,0.05,104.6,First Class
+ORD-1269,2025-06-25,Home Office,Middle East,Furniture,Bookcases,1196.7,8,0.3,-310.06,Standard Class
+ORD-1270,2025-03-04,Consumer,North America,Furniture,Tables,1724.69,6,0.3,-512.34,First Class
+ORD-1271,2025-09-04,Small Business,Asia Pacific,Technology,Laptops,2279.47,6,0.2,224.95,First Class
+ORD-1272,2025-08-15,Consumer,Middle East,Technology,Laptops,988.61,3,0.0,339.86,Same Day
+ORD-1273,2025-12-30,Small Business,Asia Pacific,Technology,Laptops,1631.54,4,0.3,-49.58,Standard Class
+ORD-1274,2025-06-05,Small Business,Middle East,Technology,Monitors,1014.98,2,0.3,-202.14,Second Class
+ORD-1275,2025-03-16,Consumer,Europe,Furniture,Chairs,963.19,5,0.1,56.6,First Class
+ORD-1276,2025-09-29,Corporate,Latin America,Furniture,Chairs,1294.57,5,0.15,566.33,Second Class
+ORD-1277,2025-09-04,Home Office,North America,Office Supplies,Art,394.36,8,0.15,-19.61,Same Day
+ORD-1278,2025-11-09,Consumer,Asia Pacific,Office Supplies,Binders,192.12,4,0.05,6.38,Standard Class
+ORD-1279,2025-07-26,Corporate,Middle East,Furniture,Desks,2114.36,6,0.15,654.69,First Class
+ORD-1280,2025-11-24,Corporate,Latin America,Technology,Smartphones,1599.53,3,0.1,-133.41,First Class
+ORD-1281,2025-04-12,Home Office,Europe,Office Supplies,Paper,240.49,7,0.3,-82.22,Second Class
+ORD-1282,2025-11-23,Corporate,Middle East,Technology,Accessories,3909.0,6,0.1,1053.82,First Class
+ORD-1283,2025-11-13,Small Business,Middle East,Technology,Accessories,1817.41,4,0.0,679.08,Same Day
+ORD-1284,2025-11-30,Corporate,Asia Pacific,Technology,Smartphones,547.04,1,0.0,16.83,Standard Class
+ORD-1285,2025-03-03,Consumer,Middle East,Office Supplies,Art,218.06,4,0.05,44.91,Same Day
+ORD-1286,2025-10-31,Small Business,Middle East,Furniture,Desks,1211.61,3,0.1,440.32,Standard Class
+ORD-1287,2025-08-04,Small Business,North America,Office Supplies,Art,25.7,1,0.2,1.52,Standard Class
+ORD-1288,2025-01-26,Small Business,Asia Pacific,Technology,Accessories,4556.42,7,0.15,586.23,Standard Class
+ORD-1289,2025-01-28,Small Business,Latin America,Furniture,Desks,1338.49,5,0.1,432.71,Second Class
+ORD-1290,2025-03-13,Home Office,North America,Technology,Accessories,4006.12,6,0.15,842.85,Second Class
+ORD-1291,2025-12-28,Consumer,Asia Pacific,Furniture,Tables,260.78,1,0.05,34.81,Standard Class
+ORD-1292,2025-05-21,Consumer,North America,Technology,Laptops,370.86,1,0.1,80.28,Second Class
+ORD-1293,2025-09-02,Consumer,Middle East,Technology,Smartphones,509.24,1,0.3,15.16,Same Day
+ORD-1294,2025-01-17,Small Business,North America,Furniture,Tables,905.59,3,0.3,-155.17,Standard Class
+ORD-1295,2025-11-29,Home Office,Asia Pacific,Office Supplies,Binders,205.14,7,0.0,52.36,Second Class
+ORD-1296,2025-09-25,Consumer,Middle East,Technology,Laptops,4598.71,8,0.15,1744.54,Same Day
+ORD-1297,2025-08-03,Consumer,Middle East,Technology,Laptops,1226.54,2,0.15,-182.83,First Class
+ORD-1298,2025-08-27,Small Business,Asia Pacific,Furniture,Tables,476.94,2,0.15,59.02,Same Day
+ORD-1299,2025-04-15,Corporate,Middle East,Technology,Laptops,1800.95,4,0.05,540.12,Second Class
+ORD-1300,2025-09-16,Small Business,Latin America,Office Supplies,Binders,237.95,5,0.05,-15.87,Second Class
+ORD-1301,2025-09-25,Home Office,North America,Office Supplies,Storage,49.48,2,0.2,-5.43,First Class
+ORD-1302,2025-10-06,Small Business,North America,Technology,Accessories,3636.2,5,0.05,1217.45,Standard Class
+ORD-1303,2025-05-02,Corporate,North America,Furniture,Desks,1432.4,5,0.3,-241.0,Same Day
+ORD-1304,2025-02-17,Small Business,Asia Pacific,Furniture,Desks,1109.24,3,0.1,443.68,Second Class
+ORD-1305,2025-01-07,Small Business,Latin America,Office Supplies,Storage,230.98,6,0.15,38.22,Standard Class
+ORD-1306,2025-05-06,Home Office,Asia Pacific,Technology,Laptops,2874.95,7,0.15,460.98,Standard Class
+ORD-1307,2025-01-31,Small Business,North America,Technology,Smartphones,3698.48,8,0.2,106.43,Standard Class
+ORD-1308,2025-06-03,Home Office,Latin America,Technology,Smartphones,1150.21,5,0.3,-140.95,Second Class
+ORD-1309,2025-01-30,Corporate,Middle East,Furniture,Bookcases,1576.85,8,0.1,-214.43,Standard Class
+ORD-1310,2025-07-20,Consumer,Europe,Furniture,Chairs,1320.84,5,0.05,177.53,Standard Class
+ORD-1311,2025-03-10,Consumer,Latin America,Technology,Accessories,2488.19,7,0.3,-439.21,Standard Class
+ORD-1312,2025-12-20,Small Business,Europe,Technology,Laptops,1107.43,2,0.2,27.84,Standard Class
+ORD-1313,2025-04-02,Home Office,Latin America,Office Supplies,Paper,34.45,1,0.2,-7.87,Same Day
+ORD-1314,2025-12-04,Small Business,Latin America,Technology,Accessories,2645.77,5,0.05,240.94,Second Class
+ORD-1315,2025-04-11,Small Business,North America,Technology,Monitors,746.37,2,0.1,65.0,Second Class
+ORD-1316,2025-09-03,Consumer,Latin America,Office Supplies,Binders,489.72,8,0.1,138.73,Second Class
+ORD-1317,2025-03-11,Consumer,Latin America,Office Supplies,Binders,201.42,4,0.2,-45.5,First Class
+ORD-1318,2025-08-16,Corporate,Europe,Office Supplies,Paper,335.04,8,0.15,123.34,First Class
+ORD-1319,2025-08-07,Corporate,Asia Pacific,Technology,Smartphones,4090.19,8,0.1,594.69,Same Day
+ORD-1320,2025-12-03,Consumer,Latin America,Office Supplies,Binders,377.77,7,0.15,51.34,Standard Class
+ORD-1321,2025-10-14,Home Office,Middle East,Technology,Monitors,3379.61,8,0.1,12.26,Same Day
+ORD-1322,2025-07-23,Corporate,Middle East,Furniture,Desks,880.33,6,0.2,37.35,Standard Class
+ORD-1323,2025-04-23,Small Business,Europe,Office Supplies,Art,377.46,6,0.0,167.72,First Class
+ORD-1324,2025-08-20,Small Business,Middle East,Furniture,Bookcases,806.97,3,0.0,185.4,Standard Class
+ORD-1325,2025-09-17,Corporate,Europe,Technology,Accessories,562.29,1,0.15,-49.12,First Class
+ORD-1326,2025-03-02,Home Office,Middle East,Furniture,Bookcases,941.83,3,0.1,184.81,First Class
+ORD-1327,2025-11-18,Corporate,Latin America,Furniture,Desks,625.34,2,0.0,204.3,Second Class
+ORD-1328,2025-04-28,Consumer,Asia Pacific,Technology,Monitors,4417.18,7,0.15,401.01,First Class
+ORD-1329,2025-10-02,Consumer,Middle East,Technology,Accessories,632.04,1,0.0,276.45,Standard Class
+ORD-1330,2025-06-09,Corporate,Latin America,Furniture,Bookcases,209.88,1,0.3,4.12,Second Class
+ORD-1331,2025-07-24,Home Office,Latin America,Furniture,Desks,1317.73,6,0.15,31.6,First Class
+ORD-1332,2025-07-23,Consumer,North America,Furniture,Desks,2045.98,7,0.3,42.35,First Class
+ORD-1333,2025-12-09,Small Business,North America,Technology,Accessories,667.46,1,0.05,186.24,Second Class
+ORD-1334,2025-04-17,Home Office,North America,Technology,Smartphones,2897.43,5,0.15,115.21,Standard Class
+ORD-1335,2025-07-17,Small Business,North America,Office Supplies,Paper,213.22,4,0.15,82.12,Same Day
+ORD-1336,2025-04-30,Home Office,North America,Office Supplies,Storage,28.37,1,0.05,5.36,Second Class
+ORD-1337,2025-09-30,Small Business,Asia Pacific,Office Supplies,Binders,266.09,5,0.2,-71.24,First Class
+ORD-1338,2025-04-11,Corporate,North America,Technology,Smartphones,440.26,1,0.2,-28.42,Same Day
+ORD-1339,2025-08-24,Consumer,Asia Pacific,Office Supplies,Art,391.54,8,0.0,-32.66,Same Day
+ORD-1340,2025-11-25,Corporate,North America,Office Supplies,Storage,248.38,5,0.05,24.71,First Class
+ORD-1341,2025-08-04,Small Business,North America,Furniture,Desks,2363.8,6,0.0,714.85,First Class
+ORD-1342,2025-12-22,Consumer,North America,Furniture,Bookcases,986.52,4,0.3,-169.87,Same Day
+ORD-1343,2025-03-15,Corporate,Middle East,Office Supplies,Binders,321.13,5,0.0,102.51,Standard Class
+ORD-1344,2025-04-21,Corporate,North America,Technology,Smartphones,2466.71,8,0.05,-185.94,Standard Class
+ORD-1345,2025-12-06,Home Office,North America,Furniture,Desks,1936.81,8,0.2,161.87,Same Day
+ORD-1346,2025-07-06,Home Office,,Office Supplies,Storage,482.42,8,0.15,-36.02,Second Class
+ORD-1347,2025-01-07,Small Business,Europe,Technology,Smartphones,1857.02,5,0.3,-372.44,Standard Class
+ORD-1348,2025-06-09,Home Office,Asia Pacific,Furniture,Desks,2572.75,8,0.1,460.6,Same Day
+ORD-1349,2025-06-06,Corporate,North America,Technology,Accessories,409.61,1,0.2,-87.53,Second Class
+ORD-1350,2025-11-08,Small Business,Middle East,Technology,Accessories,1168.35,4,0.15,496.17,Same Day
+ORD-1351,2025-01-26,Consumer,Europe,Furniture,Bookcases,2312.5,7,0.15,-62.46,Second Class
+ORD-1352,2025-11-17,Consumer,Latin America,Office Supplies,Storage,192.22,3,0.1,31.98,First Class
+ORD-1353,2025-08-29,Corporate,Europe,Furniture,Desks,1648.19,6,0.15,-187.27,Standard Class
+ORD-1354,2025-05-02,Consumer,Middle East,Technology,Accessories,2916.16,8,0.3,-624.46,Second Class
+ORD-1355,2025-08-11,Corporate,Middle East,Technology,Smartphones,3000.68,6,0.3,-429.55,First Class
+ORD-1356,2025-11-29,Corporate,Asia Pacific,Furniture,Tables,1792.91,5,0.15,456.49,First Class
+ORD-1357,2025-03-31,Corporate,Asia Pacific,Office Supplies,Art,91.82,4,0.3,-5.84,Standard Class
+ORD-1358,2025-09-17,Small Business,Europe,Office Supplies,Storage,51.41,1,0.05,-5.46,First Class
+ORD-1359,2025-09-04,Small Business,Europe,Technology,Accessories,3138.15,5,0.05,273.41,Standard Class
+ORD-1360,2025-03-25,Small Business,Asia Pacific,Furniture,Desks,1239.39,6,0.15,290.47,Second Class
+ORD-1361,2025-09-12,Home Office,Latin America,Furniture,Chairs,909.47,6,0.15,-131.49,Standard Class
+ORD-1362,2025-12-15,Home Office,Asia Pacific,Furniture,Desks,2405.69,8,0.05,805.82,Same Day
+ORD-1363,2025-05-09,Small Business,Asia Pacific,Technology,Laptops,778.6,2,0.15,69.06,Standard Class
+ORD-1364,2025-12-25,Home Office,North America,Technology,Accessories,458.34,1,0.1,138.67,Second Class
+ORD-1365,2025-04-24,Consumer,Latin America,Furniture,Chairs,390.44,2,0.2,-37.55,Second Class
+ORD-1366,2025-07-12,Consumer,Middle East,Furniture,Chairs,620.73,4,0.15,219.67,Second Class
+ORD-1367,2025-05-29,Home Office,Asia Pacific,Furniture,Desks,2181.88,5,0.0,434.14,Same Day
+ORD-1368,2025-05-12,Home Office,Middle East,Furniture,Bookcases,653.01,3,0.2,34.18,Second Class
+ORD-1369,2025-11-20,Corporate,Latin America,Office Supplies,Paper,172.83,4,0.2,-46.01,First Class
+ORD-1370,2025-01-24,Small Business,Latin America,Office Supplies,Storage,28.96,1,0.1,10.02,Second Class
+ORD-1371,2025-12-17,Corporate,Middle East,Office Supplies,Paper,51.72,1,0.0,1.01,Standard Class
+ORD-1372,2025-06-17,Home Office,Europe,Furniture,Chairs,231.64,1,0.2,-26.61,First Class
+ORD-1373,2025-11-28,Corporate,Latin America,Furniture,Chairs,1013.05,5,0.15,-151.06,First Class
+ORD-1374,2025-01-25,Small Business,Middle East,Office Supplies,Art,457.32,7,0.0,47.37,First Class
+ORD-1375,2025-11-06,Consumer,Middle East,Office Supplies,Paper,29.98,1,0.3,2.99,Same Day
+ORD-1376,2025-05-19,Small Business,North America,Technology,Monitors,1898.42,3,0.05,-94.18,Second Class
+ORD-1377,2025-04-12,Consumer,Middle East,Furniture,Chairs,370.63,1,0.15,84.98,Standard Class
+ORD-1378,2025-07-17,Consumer,Asia Pacific,Office Supplies,Storage,180.51,3,0.15,21.53,First Class
+ORD-1379,2025-03-14,Consumer,Middle East,Office Supplies,Paper,369.12,7,0.2,-83.67,Second Class
+ORD-1380,2025-07-02,Small Business,Middle East,Furniture,Desks,1313.75,4,0.2,-45.29,Standard Class
+ORD-1381,2025-02-12,Small Business,Asia Pacific,Technology,Accessories,1197.09,2,0.15,347.95,First Class
+ORD-1382,2025-12-05,Corporate,Middle East,Furniture,Tables,284.83,1,0.3,-87.19,Standard Class
+ORD-1383,2025-08-28,Small Business,Middle East,Technology,Laptops,3799.08,8,0.1,134.11,Second Class
+ORD-1384,2025-05-31,Corporate,Latin America,Office Supplies,Binders,240.09,4,0.1,80.5,Same Day
+ORD-1385,2025-09-29,Home Office,Europe,Furniture,Bookcases,155.6,1,0.2,-32.55,First Class
+ORD-1386,2025-10-10,Small Business,Middle East,Office Supplies,Paper,123.16,4,0.15,-17.01,Standard Class
+ORD-1387,2025-11-14,Corporate,North America,Furniture,Chairs,2082.23,5,0.0,444.15,Same Day
+ORD-1388,2025-05-21,Small Business,North America,Technology,Accessories,1683.34,6,0.2,-433.58,Second Class
+ORD-1389,2025-01-29,Small Business,Latin America,Office Supplies,Binders,305.58,7,0.3,1.03,Second Class
+ORD-1390,2025-01-06,Corporate,Europe,Office Supplies,Paper,28.51,1,0.0,3.42,Standard Class
+ORD-1391,2025-03-12,Home Office,Latin America,Furniture,Chairs,1751.57,5,0.05,181.53,First Class
+ORD-1392,2025-10-22,Home Office,Europe,Furniture,Tables,223.96,1,0.1,5.03,Standard Class
+ORD-1393,2025-11-18,Corporate,Asia Pacific,Office Supplies,Paper,168.97,4,0.1,45.2,Standard Class
+ORD-1394,2025-04-10,Home Office,North America,Furniture,Tables,512.39,3,0.3,-23.46,Same Day
+ORD-1395,2025-05-30,Home Office,Asia Pacific,Furniture,Chairs,828.77,4,0.0,99.0,Same Day
+ORD-1396,2025-10-28,Small Business,North America,Technology,Accessories,3497.07,8,0.3,-636.12,First Class
+ORD-1397,2025-10-15,Corporate,Europe,Technology,Laptops,2840.41,4,0.1,253.99,Same Day
+ORD-1398,2025-05-07,Consumer,Middle East,Furniture,Chairs,720.63,2,0.05,33.31,Same Day
+ORD-1399,2025-09-30,Home Office,Latin America,Office Supplies,Binders,161.79,4,0.2,-24.71,Standard Class
+ORD-1400,2025-02-16,Small Business,Latin America,Technology,Smartphones,707.19,2,0.15,171.42,First Class
+ORD-1401,2025-11-14,Corporate,Europe,Technology,Laptops,1695.3,6,0.2,101.76,Standard Class
+ORD-1402,2025-06-13,Home Office,Asia Pacific,Office Supplies,Art,97.81,2,0.3,2.67,First Class
+ORD-1403,2025-07-28,Consumer,Asia Pacific,Technology,Monitors,3349.66,6,0.1,990.59,Standard Class
+ORD-1404,2025-02-25,Home Office,Europe,Furniture,Bookcases,412.93,1,0.0,164.82,Standard Class
+ORD-1405,2025-09-09,Home Office,Europe,Furniture,Chairs,630.79,2,0.1,220.89,Standard Class
+ORD-1406,2025-09-17,Corporate,Middle East,Office Supplies,Art,95.01,2,0.05,30.5,Same Day
+ORD-1407,2025-08-30,Consumer,Asia Pacific,Office Supplies,Storage,61.42,3,0.3,-15.69,Standard Class
+ORD-1408,2025-04-19,Home Office,Asia Pacific,Furniture,Tables,777.54,5,0.2,-207.18,Same Day
+ORD-1409,2025-01-23,Consumer,Europe,Office Supplies,Binders,90.72,4,0.2,5.99,Standard Class
+ORD-1410,2025-02-05,Corporate,Middle East,Technology,Accessories,1269.82,2,0.15,440.46,Second Class
+ORD-1411,2025-02-04,Home Office,Middle East,Technology,Smartphones,945.42,2,0.0,370.73,Second Class
+ORD-1412,2025-08-02,Consumer,North America,Technology,Smartphones,3575.64,5,0.05,203.34,Standard Class
+ORD-1413,2025-09-04,Small Business,Middle East,Office Supplies,Storage,334.68,7,0.2,-59.18,Standard Class
+ORD-1414,2025-05-06,Home Office,North America,Furniture,Chairs,1614.69,6,0.15,-85.87,Same Day
+ORD-1415,2025-08-22,Small Business,North America,Furniture,Bookcases,1552.82,6,0.05,-134.77,First Class
+ORD-1416,2025-05-17,Home Office,Asia Pacific,Furniture,Bookcases,1218.09,7,0.3,-242.34,Standard Class
+ORD-1417,2025-12-20,Home Office,Europe,Furniture,Chairs,989.6,3,0.1,268.47,Standard Class
+ORD-1418,2025-10-22,Small Business,Middle East,Furniture,Chairs,514.3,2,0.2,-153.3,Same Day
+ORD-1419,2025-04-13,Consumer,North America,Furniture,Chairs,1583.46,7,0.2,84.01,Standard Class
+ORD-1420,2025-10-09,Small Business,Middle East,Technology,Smartphones,314.26,1,0.1,42.28,Same Day
+ORD-1421,2025-12-30,Home Office,North America,Technology,Smartphones,2320.6,4,0.0,816.09,Second Class
+ORD-1422,2025-05-19,Consumer,Asia Pacific,Technology,Accessories,1947.86,6,0.2,67.67,Second Class
+ORD-1423,2025-08-27,Consumer,Latin America,Furniture,Chairs,3214.71,8,0.05,-89.74,Same Day
+ORD-1424,2025-08-09,Home Office,Latin America,Office Supplies,Art,284.78,4,0.0,34.26,Second Class
+ORD-1425,2025-03-01,Small Business,Latin America,Technology,Accessories,1318.97,3,0.1,96.97,First Class
+ORD-1426,2025-12-14,Home Office,North America,Furniture,Bookcases,754.08,3,0.1,263.04,Same Day
+ORD-1427,2025-11-14,Home Office,Middle East,Furniture,Chairs,2678.23,8,0.0,282.94,Same Day
+ORD-1428,2025-09-22,Home Office,Latin America,Furniture,Desks,323.61,1,0.1,71.93,Same Day
+ORD-1429,2025-10-19,Corporate,Europe,Furniture,Chairs,492.03,2,0.0,104.92,Standard Class
+ORD-1430,2025-11-09,Small Business,Asia Pacific,Technology,Smartphones,2661.43,6,0.05,263.44,Standard Class
+ORD-1431,2025-08-06,Corporate,North America,Office Supplies,Paper,285.37,6,0.3,-34.76,Second Class
+ORD-1432,2025-08-27,Home Office,North America,Office Supplies,Paper,466.66,7,0.05,50.7,Second Class
+ORD-1433,2025-12-22,Home Office,Middle East,Office Supplies,Paper,256.32,5,0.0,88.57,Second Class
+ORD-1434,2025-12-23,Small Business,Europe,Furniture,Bookcases,1283.15,5,0.15,564.56,Same Day
+ORD-1435,2025-03-20,Consumer,Asia Pacific,Technology,Monitors,4357.4,8,0.0,36.61,Same Day
+ORD-1436,2025-04-14,Consumer,Middle East,Furniture,Tables,1640.64,8,0.3,-425.78,Second Class
+ORD-1437,2025-10-03,Small Business,Asia Pacific,Furniture,Tables,2869.17,8,0.1,786.45,First Class
+ORD-1438,2025-09-26,Consumer,Middle East,Technology,Accessories,1775.33,3,0.2,175.64,First Class
+ORD-1439,2025-10-18,Corporate,Middle East,Office Supplies,Binders,206.39,5,0.1,-29.26,Second Class
+ORD-1440,2025-12-21,Home Office,Asia Pacific,Office Supplies,Paper,448.94,8,0.05,15.88,Same Day
+ORD-1441,2025-06-20,Corporate,Asia Pacific,Technology,Laptops,2414.63,5,0.05,-261.75,Second Class
+ORD-1442,2025-07-02,Small Business,Europe,Technology,Accessories,507.36,1,0.15,188.25,Standard Class
+ORD-1443,2025-06-15,Consumer,Europe,Office Supplies,Binders,213.73,5,0.1,31.31,Second Class
+ORD-1444,2025-10-04,Small Business,Asia Pacific,Office Supplies,Art,138.46,3,0.2,-6.25,Standard Class
+ORD-1445,2025-07-12,Home Office,Latin America,Office Supplies,Storage,169.62,3,0.0,2.57,Same Day
+ORD-1446,2025-04-22,Consumer,,Furniture,Tables,810.55,2,0.0,-39.04,First Class
+ORD-1447,2025-07-03,Corporate,Latin America,Office Supplies,Binders,285.69,7,0.15,74.69,Second Class
+ORD-1448,2025-12-30,Small Business,Asia Pacific,Technology,Laptops,1164.36,2,0.2,-70.84,First Class
+ORD-1449,2025-05-24,Corporate,Latin America,Furniture,Desks,1865.07,8,0.2,-581.8,Second Class
+ORD-1450,2025-06-28,Small Business,North America,Office Supplies,Binders,454.09,8,0.2,-19.27,Standard Class
+ORD-1451,2025-08-19,Consumer,Latin America,Furniture,Chairs,2120.14,7,0.0,759.93,First Class
+ORD-1452,2025-03-12,Small Business,Europe,Technology,Laptops,5922.63,8,0.05,-585.97,Second Class
+ORD-1453,2025-03-25,Home Office,Middle East,Furniture,Bookcases,945.65,4,0.05,-84.55,Standard Class
+ORD-1454,2025-12-16,Small Business,Middle East,Furniture,Chairs,1710.55,8,0.15,562.73,Same Day
+ORD-1455,2025-03-27,Small Business,Europe,Furniture,Bookcases,1089.07,4,0.0,34.29,First Class
+ORD-1456,2025-07-11,Corporate,Middle East,Furniture,Desks,1294.64,6,0.3,-276.94,Second Class
+ORD-1457,2025-11-09,Home Office,Europe,Furniture,Desks,638.14,3,0.15,91.06,Second Class
+ORD-1458,2025-04-16,Home Office,Latin America,Technology,Monitors,818.82,2,0.0,47.69,First Class
+ORD-1459,2025-03-23,Consumer,Asia Pacific,Office Supplies,Binders,400.6,7,0.2,20.14,Same Day
+ORD-1460,2025-10-22,Small Business,Europe,Technology,Accessories,2227.29,4,0.15,545.35,First Class
+ORD-1461,2025-07-07,Corporate,Middle East,Technology,Monitors,3626.36,6,0.2,65.4,Second Class
+ORD-1462,2025-02-22,Corporate,Latin America,Office Supplies,Paper,177.88,4,0.15,13.04,First Class
+ORD-1463,2025-01-06,Corporate,North America,Office Supplies,Storage,386.12,6,0.05,81.98,Same Day
+ORD-1464,2025-07-09,Small Business,Middle East,Office Supplies,Paper,115.69,3,0.1,33.28,Standard Class
+ORD-1465,2025-01-13,Consumer,Latin America,Office Supplies,Storage,249.33,7,0.3,-28.7,First Class
+ORD-1466,2025-09-30,Small Business,North America,Furniture,Tables,236.76,1,0.15,-2.55,Second Class
+ORD-1467,2025-08-17,Consumer,Middle East,Furniture,Bookcases,1199.57,5,0.3,79.21,Same Day
+ORD-1468,2025-04-06,Corporate,Middle East,Technology,Laptops,5254.72,8,0.05,828.95,Standard Class
+ORD-1469,2025-04-26,Home Office,North America,Furniture,Tables,576.74,2,0.2,-3.86,Standard Class
+ORD-1470,2025-05-17,Corporate,Latin America,Furniture,Desks,1057.37,7,0.2,-353.47,First Class
+ORD-1471,2025-08-25,Corporate,North America,Technology,Monitors,1450.64,3,0.1,-10.9,Standard Class
+ORD-1472,2025-05-19,Home Office,Asia Pacific,Technology,Monitors,2886.34,8,0.1,224.7,First Class
+ORD-1473,2025-04-12,Consumer,Europe,Office Supplies,Storage,54.92,1,0.05,10.41,Standard Class
+ORD-1474,2025-04-25,Corporate,Middle East,Office Supplies,Paper,323.55,8,0.0,32.73,First Class
+ORD-1475,2025-02-07,Home Office,Europe,Office Supplies,Binders,197.66,4,0.1,50.82,Standard Class
+ORD-1476,2025-02-27,Small Business,Latin America,Office Supplies,Art,112.58,4,0.3,-25.14,Standard Class
+ORD-1477,2025-10-11,Consumer,Asia Pacific,Technology,Monitors,4790.37,7,0.15,177.86,Second Class
+ORD-1478,2025-05-17,Home Office,Latin America,Furniture,Desks,3458.07,8,0.0,-133.34,Same Day
+ORD-1479,2025-03-14,Corporate,Europe,Office Supplies,Art,233.96,7,0.3,14.26,Same Day
+ORD-1480,2025-04-15,Consumer,Asia Pacific,Furniture,Bookcases,495.77,3,0.2,36.53,Same Day
+ORD-1481,2025-09-03,Consumer,North America,Furniture,Bookcases,800.43,2,0.05,316.57,Second Class
+ORD-1482,2025-10-21,Consumer,Middle East,Furniture,Bookcases,469.18,2,0.2,11.23,First Class
+ORD-1483,2025-03-11,Consumer,Europe,Furniture,Tables,1921.77,6,0.15,440.74,First Class
+ORD-1484,2025-02-09,Corporate,Asia Pacific,Office Supplies,Binders,248.36,4,0.1,85.09,Second Class
+ORD-1485,2025-02-25,Home Office,Middle East,Technology,Monitors,640.34,1,0.1,-55.92,Standard Class
+ORD-1486,2025-01-30,Home Office,Asia Pacific,Furniture,Chairs,2106.58,5,0.0,674.32,Same Day
+ORD-1487,2025-04-04,Consumer,Latin America,Office Supplies,Paper,274.14,5,0.1,51.2,First Class
+ORD-1488,2025-04-21,Consumer,Middle East,Office Supplies,Paper,143.52,5,0.05,-16.98,Standard Class
+ORD-1489,2025-07-27,Small Business,Asia Pacific,Technology,Accessories,1063.14,2,0.3,-15.6,Second Class
+ORD-1490,2025-09-19,Home Office,Middle East,Office Supplies,Storage,26.04,1,0.3,-8.12,Second Class
+ORD-1491,2025-06-12,Small Business,Middle East,Furniture,Bookcases,2134.59,8,0.2,-15.27,Second Class
+ORD-1492,2025-01-20,Corporate,Europe,Technology,Smartphones,1046.55,2,0.0,220.83,Second Class
+ORD-1493,2025-01-19,Home Office,Latin America,Office Supplies,Art,80.96,2,0.05,32.94,First Class
+ORD-1494,2025-02-13,Small Business,Europe,Office Supplies,Art,169.57,3,0.0,-1.88,Same Day
+ORD-1495,2025-05-08,Corporate,Europe,Technology,Laptops,712.19,1,0.1,82.95,Standard Class
+ORD-1496,2025-12-12,Small Business,Latin America,Office Supplies,Binders,267.64,6,0.15,-35.46,Same Day
+ORD-1497,2025-02-14,Corporate,North America,Technology,Smartphones,2706.06,7,0.1,409.85,Same Day
+ORD-1498,2025-08-18,Corporate,Europe,Office Supplies,Art,160.93,4,0.1,6.43,Second Class
+ORD-1499,2025-04-18,Small Business,Europe,Technology,Laptops,2272.61,5,0.15,877.58,Standard Class
+ORD-1500,2025-07-21,Small Business,Middle East,Office Supplies,Paper,495.1,8,0.05,69.52,Second Class
+ORD-1501,2025-12-03,Consumer,Latin America,Office Supplies,Binders,80.6,3,0.05,35.22,First Class
+ORD-1502,2025-09-08,Corporate,Asia Pacific,Technology,Monitors,2238.95,6,0.3,-650.23,First Class
+ORD-1503,2025-03-24,Consumer,Europe,Technology,Monitors,1835.63,4,0.3,-543.03,First Class
+ORD-1504,2025-03-15,Corporate,North America,Technology,Accessories,1957.94,4,0.3,-570.3,Second Class
+ORD-1505,2025-02-17,Corporate,Latin America,Technology,Smartphones,510.47,2,0.3,-174.85,Second Class
+ORD-1506,2025-11-28,Consumer,Europe,Office Supplies,Binders,155.37,3,0.2,13.77,Second Class
+ORD-1507,2025-12-12,Small Business,Asia Pacific,Furniture,Tables,784.35,3,0.1,-113.09,Second Class
+ORD-1508,2025-11-11,Home Office,Europe,Technology,Monitors,1727.77,3,0.05,153.1,First Class
+ORD-1509,2025-01-17,Home Office,Asia Pacific,Office Supplies,Binders,204.71,8,0.3,-63.06,Standard Class
+ORD-1510,2025-06-24,Small Business,Middle East,Technology,Monitors,1146.74,4,0.2,-354.96,Standard Class
+ORD-1511,2025-10-12,Home Office,Middle East,Furniture,Bookcases,2138.8,8,0.3,-699.21,First Class
+ORD-1512,2025-10-12,Small Business,Latin America,Office Supplies,Paper,135.05,4,0.1,-3.36,Standard Class
+ORD-1513,2025-01-30,Consumer,Latin America,Furniture,Bookcases,1091.84,4,0.05,281.5,First Class
+ORD-1514,2025-11-25,Home Office,Latin America,Office Supplies,Paper,253.02,5,0.1,1.49,First Class
+ORD-1515,2025-02-19,Corporate,Latin America,Office Supplies,Paper,293.68,6,0.15,101.51,Standard Class
+ORD-1516,2025-10-25,Consumer,Middle East,Office Supplies,Paper,75.86,3,0.2,-25.36,Second Class
+ORD-1517,2025-07-08,Home Office,Middle East,Office Supplies,Binders,127.58,4,0.1,7.79,First Class
+ORD-1518,2025-12-18,Small Business,North America,Office Supplies,Storage,358.05,8,0.05,42.2,Same Day
+ORD-1519,2025-11-02,Small Business,Europe,Furniture,Bookcases,1132.69,5,0.1,-82.11,First Class
+ORD-1520,2025-04-16,Small Business,Europe,Technology,Laptops,1049.4,3,0.15,253.17,Same Day
+ORD-1521,2025-10-10,Consumer,Europe,Office Supplies,Paper,164.3,3,0.05,58.84,Second Class
+ORD-1522,2025-04-06,Consumer,North America,Furniture,Chairs,2532.5,8,0.05,272.09,Second Class
+ORD-1523,2025-01-22,Consumer,Middle East,Furniture,Desks,285.45,1,0.2,-16.13,Same Day
+ORD-1524,2025-03-14,Small Business,Latin America,Furniture,Bookcases,1347.45,3,0.0,-53.8,Second Class
+ORD-1525,2025-05-04,Small Business,North America,Technology,Smartphones,3544.02,8,0.0,-472.38,Same Day
+ORD-1526,2025-12-06,Consumer,Latin America,Furniture,Bookcases,880.92,2,0.0,-105.49,First Class
+ORD-1527,2025-11-28,Corporate,Europe,Technology,Smartphones,3068.99,6,0.3,-898.08,Same Day
+ORD-1528,2025-04-06,Consumer,North America,Furniture,Desks,1593.24,5,0.15,511.21,Standard Class
+ORD-1529,2025-08-19,Home Office,Asia Pacific,Furniture,Tables,599.49,3,0.2,-151.04,Second Class
+ORD-1530,2025-06-18,Corporate,Latin America,Furniture,Desks,2863.12,8,0.0,526.66,First Class
+ORD-1531,2025-12-19,Consumer,Asia Pacific,Furniture,Chairs,1285.01,5,0.1,369.26,First Class
+ORD-1532,2025-09-08,Small Business,Middle East,Office Supplies,Storage,124.28,4,0.1,-11.77,First Class
+ORD-1533,2025-08-07,Consumer,Middle East,Technology,Laptops,2509.74,5,0.3,-444.68,Same Day
+ORD-1534,2025-02-23,Corporate,Asia Pacific,Office Supplies,Storage,109.66,4,0.15,-4.81,Same Day
+ORD-1535,2025-07-13,Consumer,North America,Office Supplies,Art,344.24,6,0.1,15.89,Same Day
+ORD-1536,2025-07-23,Small Business,Latin America,Furniture,Desks,1238.78,5,0.1,363.09,Standard Class
+ORD-1537,2025-07-07,Consumer,Middle East,Technology,Accessories,2024.93,4,0.1,583.48,Second Class
+ORD-1538,2025-08-28,Home Office,Europe,Office Supplies,Storage,133.81,5,0.3,-33.22,Second Class
+ORD-1539,2025-09-25,Home Office,Asia Pacific,Office Supplies,Binders,263.27,5,0.15,63.49,First Class
+ORD-1540,2025-08-18,Consumer,Asia Pacific,Office Supplies,Paper,116.88,3,0.05,47.87,Second Class
+ORD-1541,2025-11-20,Consumer,Middle East,Technology,Accessories,2751.59,8,0.1,1062.61,Same Day
+ORD-1542,2025-03-29,Small Business,,Furniture,Tables,1395.47,6,0.15,553.73,Standard Class
+ORD-1543,2025-01-07,Corporate,North America,Technology,Laptops,1627.48,5,0.3,138.25,Second Class
+ORD-1544,2025-01-26,Consumer,North America,Office Supplies,Art,234.23,6,0.0,-18.21,Second Class
+ORD-1545,2025-07-27,Corporate,Asia Pacific,Technology,Accessories,337.62,1,0.15,-38.26,Second Class
+ORD-1546,2025-03-05,Corporate,Middle East,Technology,Laptops,3685.88,7,0.3,-602.01,Same Day
+ORD-1547,2025-11-26,Corporate,North America,Furniture,Tables,3469.11,8,0.0,830.02,Standard Class
+ORD-1548,2025-07-07,Corporate,Middle East,Office Supplies,Art,216.91,5,0.05,11.46,Same Day
+ORD-1549,2025-07-08,Home Office,North America,Technology,Monitors,722.38,3,0.3,-73.27,Same Day
+ORD-1550,2025-05-26,Small Business,North America,Technology,Monitors,1485.22,3,0.15,-152.13,Same Day
+ORD-1551,2025-02-08,Consumer,Europe,Technology,Monitors,1428.9,3,0.1,296.37,Same Day
+ORD-1552,2025-06-30,Home Office,Europe,Furniture,Tables,2120.24,6,0.1,846.98,First Class
+ORD-1553,2025-07-19,Small Business,Latin America,Technology,Laptops,5346.17,7,0.05,242.77,Second Class
+ORD-1554,2025-01-12,Corporate,Middle East,Office Supplies,Storage,96.85,2,0.3,-4.6,Second Class
+ORD-1555,2025-09-28,Corporate,Middle East,Office Supplies,Binders,22.25,1,0.3,0.37,Same Day
+ORD-1556,2025-07-05,Consumer,Middle East,Office Supplies,Storage,94.06,4,0.3,-24.91,Same Day
+ORD-1557,2025-01-22,Corporate,Middle East,Office Supplies,Binders,115.85,2,0.1,23.49,Same Day
+ORD-1558,2025-08-12,Small Business,Latin America,Office Supplies,Paper,95.19,2,0.0,-13.45,First Class
+ORD-1559,2025-02-22,Small Business,Europe,Office Supplies,Storage,34.33,1,0.05,-3.92,First Class
+ORD-1560,2025-09-23,Small Business,Asia Pacific,Furniture,Bookcases,1310.24,7,0.05,150.81,Standard Class
+ORD-1561,2025-12-06,Home Office,Europe,Office Supplies,Binders,232.06,6,0.15,36.44,Same Day
+ORD-1562,2025-11-12,Corporate,North America,Office Supplies,Storage,125.63,3,0.2,-14.55,Standard Class
+ORD-1563,2025-01-01,Corporate,Latin America,Technology,Laptops,3538.08,7,0.3,198.99,First Class
+ORD-1564,2025-11-30,Consumer,Europe,Furniture,Desks,1569.81,8,0.0,-75.46,Same Day
+ORD-1565,2025-02-12,Corporate,Middle East,Technology,Accessories,1372.84,3,0.3,105.77,Same Day
+ORD-1566,2025-08-20,Small Business,North America,Furniture,Bookcases,760.96,4,0.0,37.05,Same Day
+ORD-1567,2025-09-26,Consumer,Middle East,Technology,Monitors,2182.32,6,0.0,925.37,Standard Class
+ORD-1568,2025-04-24,Home Office,Latin America,Furniture,Tables,2402.81,7,0.05,428.08,Standard Class
+ORD-1569,2025-08-04,Consumer,Middle East,Office Supplies,Binders,114.2,3,0.1,29.96,Standard Class
+ORD-1570,2025-12-14,Small Business,Latin America,Office Supplies,Binders,176.2,7,0.3,1.7,First Class
+ORD-1571,2025-04-08,Home Office,Asia Pacific,Technology,Accessories,1255.13,4,0.1,-51.79,First Class
+ORD-1572,2025-06-22,Corporate,Latin America,Furniture,Chairs,2290.13,6,0.15,-157.72,Same Day
+ORD-1573,2025-03-05,Home Office,Asia Pacific,Office Supplies,Binders,226.07,6,0.2,-66.15,First Class
+ORD-1574,2025-11-09,Home Office,Middle East,Office Supplies,Binders,388.09,8,0.3,-74.73,First Class
+ORD-1575,2025-12-06,Home Office,Europe,Office Supplies,Storage,117.96,4,0.05,40.87,Second Class
+ORD-1576,2025-03-18,Consumer,Middle East,Office Supplies,Storage,184.58,5,0.2,-48.34,First Class
+ORD-1577,2025-10-24,Corporate,Europe,Technology,Smartphones,2599.53,5,0.15,411.31,First Class
+ORD-1578,2025-12-21,Consumer,Middle East,Technology,Laptops,1372.78,6,0.3,-119.2,Same Day
+ORD-1579,2025-06-02,Consumer,North America,Office Supplies,Paper,351.3,8,0.0,-26.27,Standard Class
+ORD-1580,2025-01-16,Corporate,North America,Furniture,Bookcases,523.84,2,0.0,118.48,First Class
+ORD-1581,2025-02-03,Consumer,Europe,Technology,Laptops,713.68,2,0.1,-29.47,Standard Class
+ORD-1582,2025-01-10,Corporate,Europe,Technology,Smartphones,1654.67,5,0.05,577.35,Standard Class
+ORD-1583,2025-04-19,Consumer,North America,Furniture,Desks,1863.9,8,0.15,396.83,Second Class
+ORD-1584,2025-04-21,Corporate,Europe,Technology,Monitors,3722.77,7,0.1,1020.82,Standard Class
+ORD-1585,2025-04-27,Home Office,North America,Technology,Monitors,1074.36,2,0.2,-237.17,First Class
+ORD-1586,2025-03-14,Small Business,Latin America,Technology,Laptops,669.89,2,0.2,-108.98,First Class
+ORD-1587,2025-07-25,Corporate,Middle East,Furniture,Tables,1582.12,8,0.15,689.7,First Class
+ORD-1588,2025-05-10,Consumer,Middle East,Technology,Accessories,2731.29,7,0.0,128.74,Standard Class
+ORD-1589,2025-12-06,Small Business,Asia Pacific,Furniture,Bookcases,1423.79,4,0.05,99.92,Standard Class
+ORD-1590,2025-11-20,Home Office,North America,Office Supplies,Paper,101.6,3,0.15,-3.13,Standard Class
+ORD-1591,2025-11-01,Consumer,Asia Pacific,Office Supplies,Binders,176.61,7,0.3,14.19,Same Day
+ORD-1592,2025-09-30,Home Office,Europe,Office Supplies,Paper,280.34,8,0.1,11.26,Standard Class
+ORD-1593,2025-05-06,Consumer,Middle East,Technology,Accessories,1976.48,3,0.05,-122.51,First Class
+ORD-1594,2025-03-16,Corporate,Asia Pacific,Technology,Smartphones,4087.67,8,0.1,-318.95,Standard Class
+ORD-1595,2025-10-03,Small Business,Asia Pacific,Furniture,Bookcases,580.37,2,0.2,-141.59,Same Day
+ORD-1596,2025-02-04,Home Office,Latin America,Furniture,Bookcases,3124.13,7,0.0,652.02,First Class
+ORD-1597,2025-05-03,Home Office,North America,Furniture,Chairs,3159.75,8,0.1,-61.21,Second Class
+ORD-1598,2025-02-17,Small Business,Middle East,Technology,Laptops,1021.74,2,0.15,35.48,First Class
+ORD-1599,2025-01-24,Small Business,North America,Office Supplies,Paper,124.0,3,0.15,33.9,First Class
