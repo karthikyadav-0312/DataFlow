@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ChevronLeft, ChevronRight, FileSpreadsheet, Activity } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, FileSpreadsheet, Activity, X } from 'lucide-react';
 
 export default function DataPreviewTab({ sessionId, summary, initialPreview, initialColumns, onDownloadDataset }) {
   const [viewMode, setViewMode] = useState('data'); // 'data' or 'stats'
   const [dataRows, setDataRows] = useState(initialPreview || []);
-  const [columns, setColumns] = useState(initialColumns || []);
+  const columns = initialColumns || [];
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
@@ -15,6 +15,7 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
   // Fetch paginated records when page or search query changes
   useEffect(() => {
     if (!sessionId) return;
+    let isCancelled = false;
     
     const fetchPage = async () => {
       setIsFetching(true);
@@ -33,7 +34,7 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
           const contentType = res.headers.get('content-type') || '';
           if (contentType.includes('application/json')) {
             const json = await res.json();
-            if (json && json.data) {
+            if (!isCancelled && json && json.data) {
               setDataRows(json.data);
               setTotalPages(json.total_pages || 1);
               setTotalRecords(json.total_records || 0);
@@ -43,7 +44,9 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
       } catch (err) {
         console.error('Failed to load dataset page:', err);
       } finally {
-        setIsFetching(false);
+        if (!isCancelled) {
+          setIsFetching(false);
+        }
       }
     };
 
@@ -51,7 +54,10 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
       fetchPage();
     }, 200);
 
-    return () => clearTimeout(timer);
+    return () => {
+      isCancelled = true;
+      clearTimeout(timer);
+    };
   }, [sessionId, currentPage, pageSize, searchQuery]);
 
   const columnsInfo = summary?.columns || [];
@@ -64,37 +70,43 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
         <div style={{ display: 'flex', gap: '6px' }}>
           <button
             id="btn-preview-data-table"
+            type="button"
             className={`tab-btn ${viewMode === 'data' ? 'active' : ''}`}
             onClick={() => setViewMode('data')}
+            aria-label="View raw dataset records table"
           >
-            <FileSpreadsheet size={15} />
+            <FileSpreadsheet size={15} aria-hidden="true" />
             <span>Dataset Records ({totalRecords.toLocaleString()})</span>
           </button>
           <button
             id="btn-preview-col-profiles"
+            type="button"
             className={`tab-btn ${viewMode === 'stats' ? 'active' : ''}`}
             onClick={() => setViewMode('stats')}
+            aria-label="View variable statistical profiles"
           >
-            <Activity size={15} />
+            <Activity size={15} aria-hidden="true" />
             <span>Variable Profiles & Metrics ({columnsInfo.length})</span>
           </button>
         </div>
 
-        {/* Download Buttons */}
+        {/* Export Buttons */}
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           <button 
             id="btn-download-csv"
+            type="button"
             className="btn btn-secondary" 
             onClick={() => onDownloadDataset('csv')}
-            style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+            aria-label="Export cleaned dataset as CSV"
           >
-            Export Cleaned CSV
+            Export CSV
           </button>
           <button 
             id="btn-download-xlsx"
-            className="btn btn-outline-emerald" 
+            type="button"
+            className="btn btn-emerald" 
             onClick={() => onDownloadDataset('xlsx')}
-            style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+            aria-label="Export cleaned dataset as formatted Excel"
           >
             Export Excel (.xlsx)
           </button>
@@ -105,47 +117,59 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
         <>
           {/* Search & Pagination Filter Row */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
-            <div style={{ position: 'relative', width: '300px', maxWidth: '100%' }}>
-              <Search size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
+            <div style={{ position: 'relative', width: '320px', maxWidth: '100%' }}>
+              <label htmlFor="input-search-data" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>
+                Search records
+              </label>
+              <Search size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} aria-hidden="true" />
               <input
                 id="input-search-data"
-                type="text"
-                placeholder="Search across all records..."
+                type="search"
+                placeholder="Filter across records..."
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                style={{
-                  width: '100%',
-                  padding: '7px 10px 7px 32px',
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-xs)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.82rem',
-                  outline: 'none'
-                }}
+                className="form-input"
+                style={{ paddingLeft: '34px', paddingRight: searchQuery ? '32px' : '12px' }}
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  style={{
+                    position: 'absolute',
+                    right: '8px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center'
+                  }}
+                  aria-label="Clear search input"
+                >
+                  <X size={14} aria-hidden="true" />
+                </button>
+              )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>Rows:</span>
+                <label htmlFor="select-page-size">Per page:</label>
                 <select
+                  id="select-page-size"
                   value={pageSize}
                   onChange={(e) => {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  style={{
-                    background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-xs)',
-                    color: 'var(--text-main)',
-                    padding: '4px 6px',
-                    fontSize: '0.78rem'
-                  }}
+                  className="form-select"
+                  style={{ width: 'auto', padding: '4px 8px', fontSize: '0.78rem' }}
                 >
                   <option value={15}>15</option>
                   <option value={25}>25</option>
@@ -157,44 +181,48 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
                 Page <strong style={{ color: 'var(--text-main)' }}>{currentPage}</strong> of <strong style={{ color: 'var(--text-main)' }}>{totalPages}</strong>
               </span>
 
-              <div style={{ display: 'flex', gap: '3px' }}>
+              <div style={{ display: 'flex', gap: '4px' }}>
                 <button
                   id="btn-page-prev"
+                  type="button"
                   className="btn btn-secondary"
                   disabled={currentPage <= 1 || isFetching}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  style={{ padding: '5px 8px' }}
+                  style={{ minHeight: '32px', padding: '4px 8px' }}
+                  aria-label="Previous page"
                 >
-                  <ChevronLeft size={14} />
+                  <ChevronLeft size={15} aria-hidden="true" />
                 </button>
                 <button
                   id="btn-page-next"
+                  type="button"
                   className="btn btn-secondary"
                   disabled={currentPage >= totalPages || isFetching}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  style={{ padding: '5px 8px' }}
+                  style={{ minHeight: '32px', padding: '4px 8px' }}
+                  aria-label="Next page"
                 >
-                  <ChevronRight size={14} />
+                  <ChevronRight size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
           {/* Records Table */}
-          <div className="custom-table-container" style={{ maxHeight: '500px' }}>
-            <table className="custom-table">
+          <div className="custom-table-container" style={{ maxHeight: '520px' }}>
+            <table className="custom-table" aria-label="Dataset observations">
               <thead>
                 <tr>
-                  <th style={{ width: '40px', textAlign: 'center' }}>#</th>
+                  <th scope="col" style={{ width: '48px', textAlign: 'center' }}>#</th>
                   {columns.map((col) => {
                     const meta = columnsInfo.find((c) => c.name === col);
-                    const typeColor = meta?.type === 'numeric' ? 'var(--accent-blue)' : meta?.type === 'datetime' ? 'var(--accent-cyan)' : 'var(--accent-emerald)';
+                    const typeColor = meta?.type === 'numeric' ? 'var(--accent-primary)' : meta?.type === 'datetime' ? 'var(--accent-cyan)' : 'var(--accent-emerald)';
                     return (
-                      <th key={col}>
+                      <th scope="col" key={col}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span>{col}</span>
+                          <span translate="no">{col}</span>
                           {meta && (
-                            <span style={{ fontSize: '0.62rem', padding: '1px 4px', borderRadius: '3px', background: 'var(--bg-surface)', color: typeColor, border: '1px solid var(--border-subtle)' }}>
+                            <span style={{ fontSize: '0.62rem', padding: '1px 5px', borderRadius: '3px', background: 'var(--bg-surface)', color: typeColor, border: '1px solid var(--border-subtle)', fontFamily: 'var(--font-mono)' }}>
                               {meta.type}
                             </span>
                           )}
@@ -208,7 +236,7 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
                 {dataRows.length > 0 ? (
                   dataRows.map((row, idx) => (
                     <tr key={idx}>
-                      <td style={{ textAlign: 'center', color: 'var(--text-dim)', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
+                      <td style={{ textAlign: 'center', color: 'var(--text-dim)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
                         {(currentPage - 1) * pageSize + idx + 1}
                       </td>
                       {columns.map((col) => {
@@ -224,8 +252,16 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={columns.length + 1} style={{ textAlign: 'center', padding: '36px', color: 'var(--text-muted)' }}>
-                      No matching records found for "{searchQuery}".
+                    <td colSpan={columns.length + 1} style={{ textAlign: 'center', padding: '48px 24px', color: 'var(--text-muted)' }}>
+                      <p style={{ marginBottom: '12px' }}>No matching records found for "{searchQuery}".</p>
+                      <button 
+                        type="button" 
+                        className="btn btn-secondary" 
+                        onClick={() => setSearchQuery('')}
+                        style={{ fontSize: '0.8rem' }}
+                      >
+                        Clear Search Filter
+                      </button>
                     </td>
                   </tr>
                 )}
@@ -236,16 +272,16 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
       ) : (
         /* Variable Profiles & Descriptive Statistics Table */
         <div className="custom-table-container">
-          <table className="custom-table">
+          <table className="custom-table" aria-label="Feature distributions and statistical parameters">
             <thead>
               <tr>
-                <th>Variable / Feature</th>
-                <th>Classification</th>
-                <th>Missing</th>
-                <th>Distinct</th>
-                <th>Central Metric</th>
-                <th>Range / Dispersion</th>
-                <th>Skew & Outliers</th>
+                <th scope="col">Variable</th>
+                <th scope="col">Classification</th>
+                <th scope="col">Missing Values</th>
+                <th scope="col">Distinct Values</th>
+                <th scope="col">Central Metric</th>
+                <th scope="col">Spread [Min → Max]</th>
+                <th scope="col">Skew & Outliers</th>
               </tr>
             </thead>
             <tbody>
@@ -255,11 +291,11 @@ export default function DataPreviewTab({ sessionId, summary, initialPreview, ini
                 return (
                   <tr key={col.name}>
                     <td>
-                      <strong style={{ color: 'var(--text-main)', fontSize: '0.85rem' }}>{col.name}</strong>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)' }}>{col.raw_dtype}</div>
+                      <strong translate="no" style={{ color: 'var(--text-main)', fontSize: '0.85rem' }}>{col.name}</strong>
+                      <div translate="no" style={{ fontSize: '0.7rem', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)' }}>{col.raw_dtype}</div>
                     </td>
                     <td>
-                      <span className={`badge ${col.type === 'numeric' ? 'badge-blue' : col.type === 'datetime' ? 'badge-cyan' : 'badge-emerald'}`}>
+                      <span className={`badge ${col.type === 'numeric' ? 'badge-primary' : col.type === 'datetime' ? 'badge-cyan' : 'badge-emerald'}`}>
                         {col.type}
                       </span>
                     </td>

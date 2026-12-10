@@ -1,3 +1,7 @@
+import os
+import tempfile
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "matplotlib_dataflow"))
+
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
@@ -248,6 +252,18 @@ def create_custom_chart(req: CustomChartRequest):
     
     if req.x_col not in df.columns:
         raise HTTPException(status_code=400, detail=f"Column '{req.x_col}' does not exist.")
+
+    # Guard against invalid ID aggregations
+    if visualizer.is_id_col(req.x_col) and req.chart_type.lower() in ["bar", "pie"]:
+        raise HTTPException(
+            status_code=400,
+            detail=f"'{req.x_col}' is a unique record identifier, not a categorical group. Plotting individual IDs produces overcrowded visuals. Please select a category (e.g. 'Building_Type') instead."
+        )
+    if req.y_col and visualizer.is_id_col(req.y_col):
+        raise HTTPException(
+            status_code=400,
+            detail=f"'{req.y_col}' contains identifier codes. Summing or averaging ID numbers produces meaningless calculations. Please choose a measurable metric (e.g. 'Actual_Total_Cost_INR' or 'Built_Up_Area_Sqm')."
+        )
         
     chart_obj = None
     ctype = req.chart_type.lower()

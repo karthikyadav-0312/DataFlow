@@ -10,6 +10,12 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('error', (err, req) => {
+            if (req.url === '/api/health') return;
+            console.warn(`[Vite Proxy] ${req.method} ${req.url} error: ${err.message}`);
+          });
+        }
       }
     }
   }

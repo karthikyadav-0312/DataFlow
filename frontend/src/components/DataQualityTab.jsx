@@ -1,16 +1,29 @@
 import React, { useState } from 'react';
-import { ShieldCheck, AlertTriangle, CheckCircle, Wand2 } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, CheckCircle, Wand2, ArrowRight } from 'lucide-react';
 
 export default function DataQualityTab({ sessionId, summary, onCleanComplete }) {
-  if (!summary) return null;
-  const { overview, quality_issues, columns, numerical_columns } = summary;
-
+  // Always invoke hooks at the top level
   const [cleaningAction, setCleaningAction] = useState('drop_duplicates');
-  const [targetColumn, setTargetColumn] = useState(numerical_columns[0] || columns[0]?.name || '');
+  const [targetColumn, setTargetColumn] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [cleanFeedback, setCleanFeedback] = useState(null);
 
-  const handleExecuteClean = async () => {
+  if (!summary) return null;
+  const { overview, quality_issues, columns, numerical_columns } = summary;
+
+  const totalRecords = overview.total_records ?? overview.total_rows ?? 0;
+  const missingValues = overview.missing_values ?? overview.total_missing ?? 0;
+  const duplicateRecords = overview.duplicate_records ?? overview.duplicate_rows ?? 0;
+  const completeRecords = overview.complete_records ?? (totalRecords - Math.min(totalRecords, missingValues));
+  const completePct = overview.complete_records_pct ?? (totalRecords > 0 ? Math.round((completeRecords / totalRecords) * 100) : 100);
+
+  // Selected column fallback (excluding IDs)
+  const isIdColumn = (colName) => /(^|_)id$|code$|key$|ref$|^id$|uuid$|serial$|^no$/i.test(colName || '');
+  const cleanNumerics = (numerical_columns || []).filter((c) => !isIdColumn(c));
+  const effectiveColumn = targetColumn || (cleanNumerics.length > 0 ? cleanNumerics[0] : (columns[0]?.name || ''));
+
+  const handleExecuteClean = async (e) => {
+    e?.preventDefault();
     setIsProcessing(true);
     setCleanFeedback(null);
 
@@ -21,7 +34,7 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
         body: JSON.stringify({
           session_id: sessionId,
           action: cleaningAction,
-          column: targetColumn || null
+          column: cleaningAction === 'drop_duplicates' ? null : effectiveColumn
         })
       });
 
@@ -30,7 +43,8 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
       if (contentType.includes('application/json')) {
         try {
           data = await res.json();
-        } catch (_) {
+        } catch (jsonErr) {
+          console.debug('JSON parse failed:', jsonErr);
           data = null;
         }
       }
@@ -52,64 +66,81 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
     } catch (err) {
       setCleanFeedback({
         type: 'error',
-        message: err.message
+        message: err.message || 'Failed to complete cleaning operation.'
       });
     } finally {
       setIsProcessing(false);
     }
   };
 
-  const qScore = overview.quality_score;
-  const scoreColor = qScore >= 80 ? 'var(--accent-emerald)' : qScore >= 60 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+  const isClean = missingValues === 0 && duplicateRecords === 0;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Quality Overview Score Card */}
-      <div className="analytics-card" style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+      
+      {/* 1. Core Health & Metrics Breakdown */}
+      <div className="analytics-card" style={{ padding: '22px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-              <ShieldCheck size={24} color={scoreColor} />
+            <div style={{ width: '42px', height: '42px', borderRadius: 'var(--radius-sm)', background: isClean ? 'var(--accent-emerald-subtle)' : 'var(--accent-amber-subtle)', border: `1px solid ${isClean ? 'var(--accent-emerald-border)' : 'var(--accent-amber-border)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <ShieldCheck size={22} color={isClean ? 'var(--accent-emerald)' : 'var(--accent-amber)'} aria-hidden="true" />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>Data Hygiene & Integrity Audit</h2>
-                <span className="badge badge-slate" style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)' }}>
-                  Score: {qScore}/100
-                </span>
-              </div>
+              <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>Dataset Integrity & Health</h2>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Audited against missing values, row duplication, variance anomalies, and outlier skewness.
+                Plain-English inspection of completeness and potential data anomalies.
               </p>
             </div>
           </div>
+          <span className={`badge ${isClean ? 'badge-emerald' : 'badge-amber'}`} style={{ fontSize: '0.75rem' }}>
+            {isClean ? '100% Clean Baseline' : 'Needs Review'}
+          </span>
+        </div>
 
-          <div style={{ minWidth: '160px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '5px' }}>
-              <span>Health Rating</span>
-              <strong style={{ color: scoreColor }}>{qScore >= 80 ? 'Clean Baseline' : qScore >= 60 ? 'Moderate' : 'Needs Cleansing'}</strong>
+        {/* 4 Simple Metrics Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+          <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', padding: '12px 14px' }}>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>1. Total Records</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-mono)' }}>{totalRecords.toLocaleString()}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', marginTop: '2px' }}>Total rows recorded.</div>
+          </div>
+
+          <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', padding: '12px 14px' }}>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>2. Missing Values</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 700, color: missingValues > 0 ? 'var(--accent-amber)' : 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
+              {missingValues.toLocaleString()}
             </div>
-            <div style={{ height: '5px', background: 'var(--border-subtle)', borderRadius: '2px', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${qScore}%`, background: scoreColor, transition: 'width 0.4s ease' }}></div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', marginTop: '2px' }}>{missingValues === 0 ? 'Zero blank cells.' : 'Empty cells needing data.'}</div>
+          </div>
+
+          <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', padding: '12px 14px' }}>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>3. Duplicate Records</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 700, color: duplicateRecords > 0 ? 'var(--accent-rose)' : 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
+              {duplicateRecords.toLocaleString()}
             </div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', marginTop: '2px' }}>{duplicateRecords === 0 ? 'No repeated rows.' : 'Identical duplicate rows.'}</div>
+          </div>
+
+          <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', padding: '12px 14px' }}>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>4. Complete Records</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
+              {completeRecords.toLocaleString()} ({completePct}%)
+            </div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', marginTop: '2px' }}>Rows with 100% data filled.</div>
           </div>
         </div>
       </div>
 
-      {/* Issues & Recommendations */}
-      <div className="analytics-card" style={{ padding: '20px' }}>
-        <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '14px' }}>
-          Identified Quality Observations ({quality_issues.length})
-        </h3>
+      {/* 2. Issues & Practical Recommendations */}
+      <div className="analytics-card" style={{ padding: '22px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
+            Quality Findings & Advice ({quality_issues.length})
+          </h3>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
+            Plain-English guidance
+          </span>
+        </div>
 
         {quality_issues.length > 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -123,32 +154,33 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
                   style={{
                     background: 'var(--bg-main)',
                     border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-xs)',
-                    padding: '14px',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '14px 16px',
                     display: 'flex',
                     alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '10px'
+                    gap: '12px'
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '10px' }}>
-                    <div style={{ marginTop: '2px' }}>
-                      <AlertTriangle size={16} color={isHigh ? 'var(--accent-rose)' : isMed ? 'var(--accent-amber)' : 'var(--accent-emerald)'} />
+                  <div style={{ marginTop: '2px', flexShrink: 0 }}>
+                    <AlertTriangle 
+                      size={16} 
+                      color={isHigh ? 'var(--accent-rose)' : isMed ? 'var(--accent-amber)' : 'var(--accent-emerald)'} 
+                      aria-hidden="true" 
+                    />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                      <span className={`badge ${badgeClass}`} style={{ fontSize: '0.65rem' }}>
+                        {issue.severity.toUpperCase()}
+                      </span>
+                      <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>{issue.type}</strong>
                     </div>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
-                        <span className={`badge ${badgeClass}`} style={{ fontSize: '0.65rem' }}>
-                          {issue.severity}
-                        </span>
-                        <strong style={{ color: 'var(--text-main)', fontSize: '0.9rem' }}>{issue.type}</strong>
-                      </div>
-                      <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                        {issue.description}
-                      </p>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--accent-blue)' }}>
-                        <strong>Action:</strong> {issue.recommendation}
-                      </div>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '6px', lineHeight: '1.45' }}>
+                      {issue.description}
+                    </p>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <ArrowRight size={12} aria-hidden="true" />
+                      <span><strong>What to do:</strong> {issue.recommendation}</span>
                     </div>
                   </div>
                 </div>
@@ -156,23 +188,23 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
             })}
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '14px', background: 'var(--accent-emerald-subtle)', border: '1px solid rgba(45, 212, 167, 0.3)', borderRadius: 'var(--radius-xs)', color: 'var(--accent-emerald)', fontSize: '0.85rem' }}>
-            <CheckCircle size={18} />
-            <span>Zero critical data hygiene issues detected. The dataset is structurally clean and complete!</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '16px', background: 'var(--accent-emerald-subtle)', border: '1px solid var(--accent-emerald-border)', borderRadius: 'var(--radius-sm)', color: 'var(--accent-emerald)', fontSize: '0.85rem' }}>
+            <CheckCircle size={18} aria-hidden="true" />
+            <span>Zero critical data hygiene issues detected. The dataset is structurally clean and ready for analysis.</span>
           </div>
         )}
       </div>
 
-      {/* Interactive Data Cleaning Console */}
-      <div className="analytics-card" style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-          <div style={{ width: '32px', height: '32px', borderRadius: 'var(--radius-xs)', background: 'var(--accent-emerald-subtle)', border: '1px solid rgba(45, 212, 167, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Wand2 size={16} color="var(--accent-emerald)" />
+      {/* 3. Interactive Data Cleaning Console */}
+      <form onSubmit={handleExecuteClean} className="analytics-card" style={{ padding: '22px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <div style={{ width: '32px', height: '32px', borderRadius: 'var(--radius-xs)', background: 'var(--accent-emerald-subtle)', border: '1px solid var(--accent-emerald-border)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Wand2 size={16} color="var(--accent-emerald)" aria-hidden="true" />
           </div>
           <div>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>Interactive Cleaning Pipeline</h3>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              Execute in-memory sanitization transformations. The original uploaded dataset remains untouched.
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>One-Click Cleaning Console</h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              Perform safe in-memory sanitization. Your original uploaded file remains completely untouched.
             </p>
           </div>
         </div>
@@ -183,46 +215,46 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
           gap: '12px',
           background: 'var(--bg-main)',
-          padding: '14px',
+          padding: '16px',
           borderRadius: 'var(--radius-sm)',
           border: '1px solid var(--border-subtle)',
           marginBottom: '14px'
         }}>
           {/* Cleaning Action Selection */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Cleaning Operation
+            <label htmlFor="select-clean-action" style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Select Cleaning Action
             </label>
             <select
               id="select-clean-action"
+              className="form-select"
               value={cleaningAction}
               onChange={(e) => setCleaningAction(e.target.value)}
-              style={{ width: '100%', padding: '7px 10px', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: 'var(--text-main)', fontSize: '0.82rem' }}
             >
-              <option value="drop_duplicates">Deduplicate Dataset (Drop Duplicates)</option>
-              <option value="drop_missing">Drop Incomplete Rows (NaN)</option>
-              <option value="impute_mean">Impute Missing with Column Mean</option>
-              <option value="impute_median">Impute Missing with Column Median</option>
-              <option value="impute_mode">Impute Missing with Column Mode</option>
-              <option value="remove_outliers">Filter Outliers via IQR (1.5x)</option>
-              <option value="drop_column">Drop Column</option>
+              <option value="drop_duplicates">Remove Duplicate Records (Prevent Double-Counting)</option>
+              <option value="drop_missing">Remove Incomplete Records (Rows with Blanks)</option>
+              <option value="impute_mean">Fill Missing with Column Average (Mean)</option>
+              <option value="impute_median">Fill Missing with Column Median</option>
+              <option value="impute_mode">Fill Missing with Most Frequent Value (Mode)</option>
+              <option value="remove_outliers">Filter Out Extreme Outliers (Tukey 1.5x IQR)</option>
+              <option value="drop_column">Drop Unnecessary Column</option>
             </select>
           </div>
 
-          {/* Target Column (if applicable) */}
+          {/* Target Column */}
           {cleaningAction !== 'drop_duplicates' && (
             <div>
-              <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <label htmlFor="select-clean-column" style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Target Variable
               </label>
               <select
                 id="select-clean-column"
-                value={targetColumn}
+                className="form-select"
+                value={effectiveColumn}
                 onChange={(e) => setTargetColumn(e.target.value)}
-                style={{ width: '100%', padding: '7px 10px', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: 'var(--text-main)', fontSize: '0.82rem' }}
               >
                 {cleaningAction === 'impute_mean' || cleaningAction === 'impute_median' || cleaningAction === 'remove_outliers'
-                  ? numerical_columns.map((col) => <option key={col} value={col}>{col} (numeric)</option>)
+                  ? cleanNumerics.map((col) => <option key={col} value={col}>{col} (numeric)</option>)
                   : columns.map((col) => <option key={col.name} value={col.name}>{col.name}</option>)
                 }
               </select>
@@ -233,35 +265,39 @@ export default function DataQualityTab({ sessionId, summary, onCleanComplete }) 
           <div style={{ display: 'flex', alignItems: 'flex-end' }}>
             <button
               id="btn-execute-clean"
-              className="btn btn-outline-emerald"
-              onClick={handleExecuteClean}
+              type="submit"
+              className="btn btn-emerald"
               disabled={isProcessing}
-              style={{ width: '100%', padding: '8px 14px' }}
+              style={{ width: '100%' }}
+              aria-label="Apply cleaning operation to dataset"
             >
-              {isProcessing ? <div className="spinner" style={{ width: '14px', height: '14px' }}></div> : <Wand2 size={14} />}
-              <span>Apply Operation</span>
+              {isProcessing ? <span className="spinner" style={{ width: '14px', height: '14px' }} aria-hidden="true" /> : <Wand2 size={14} aria-hidden="true" />}
+              <span>{isProcessing ? 'Processing...' : 'Apply Operation'}</span>
             </button>
           </div>
         </div>
 
         {/* Clean Feedback Banner */}
         {cleanFeedback && (
-          <div style={{
-            padding: '10px 14px',
-            borderRadius: 'var(--radius-xs)',
-            fontSize: '0.82rem',
-            background: cleanFeedback.type === 'success' ? 'var(--accent-emerald-subtle)' : 'rgba(244, 63, 94, 0.08)',
-            border: `1px solid ${cleanFeedback.type === 'success' ? 'rgba(45, 212, 167, 0.35)' : 'rgba(244, 63, 94, 0.3)'}`,
-            color: cleanFeedback.type === 'success' ? 'var(--accent-emerald)' : '#FB7185',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            {cleanFeedback.type === 'success' ? <CheckCircle size={15} /> : <AlertTriangle size={15} />}
+          <div 
+            role="alert"
+            style={{
+              padding: '10px 14px',
+              borderRadius: 'var(--radius-xs)',
+              fontSize: '0.82rem',
+              background: cleanFeedback.type === 'success' ? 'var(--accent-emerald-subtle)' : 'var(--accent-rose-subtle)',
+              border: `1px solid ${cleanFeedback.type === 'success' ? 'var(--accent-emerald-border)' : 'var(--accent-rose-border)'}`,
+              color: cleanFeedback.type === 'success' ? 'var(--accent-emerald)' : '#FDA4AF',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            {cleanFeedback.type === 'success' ? <CheckCircle size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
             <span>{cleanFeedback.message}</span>
           </div>
         )}
-      </div>
+      </form>
     </div>
   );
 }

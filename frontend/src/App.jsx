@@ -37,7 +37,8 @@ export default function App() {
       if (contentType.includes('application/json')) {
         try {
           data = await res.json();
-        } catch (_) {
+        } catch (jsonErr) {
+          console.debug('JSON parse failed:', jsonErr);
           data = null;
         }
       }
@@ -84,7 +85,8 @@ export default function App() {
       if (contentType.includes('application/json')) {
         try {
           data = await res.json();
-        } catch (_) {
+        } catch (jsonErr) {
+          console.debug('JSON parse failed:', jsonErr);
           data = null;
         }
       }
@@ -150,10 +152,7 @@ export default function App() {
         hasDataset={!!datasetData}
         isLoading={isLoading}
         onReset={handleReset}
-        onDownloadDataset={handleDownloadDataset}
         onExportReport={() => setIsReportModalOpen(true)}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
       />
 
       <main className="main-content">
@@ -166,52 +165,72 @@ export default function App() {
             error={error}
           />
         ) : (
-          /* Step 2, 3, 4: Active Analytical Workspace */
+          /* Active Analytical Workspace */
           <div className="animate-fade-in">
             {/* Top Overview Cards */}
             <OverviewCards summary={datasetData.summary} />
 
             {/* Navigation Tabs */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
-              <div className="nav-tabs">
+              <div className="nav-tabs" role="tablist" aria-label="Dataset analysis tabs">
                 <button
                   id="tab-overview"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'overview'}
+                  aria-controls="panel-overview"
                   className={`tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
                   onClick={() => setActiveTab('overview')}
                 >
-                  <Activity size={15} />
+                  <Activity size={15} aria-hidden="true" />
                   <span>Executive Overview</span>
                 </button>
                 <button
                   id="tab-visualizations"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'visualizations'}
+                  aria-controls="panel-visualizations"
                   className={`tab-btn ${activeTab === 'visualizations' ? 'active' : ''}`}
                   onClick={() => setActiveTab('visualizations')}
                 >
-                  <BarChart2 size={15} />
+                  <BarChart2 size={15} aria-hidden="true" />
                   <span>Matplotlib Visualizations ({datasetData.charts?.length || 0})</span>
                 </button>
                 <button
                   id="tab-preview"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'preview'}
+                  aria-controls="panel-preview"
                   className={`tab-btn ${activeTab === 'preview' ? 'active' : ''}`}
                   onClick={() => setActiveTab('preview')}
                 >
-                  <FileSpreadsheet size={15} />
+                  <FileSpreadsheet size={15} aria-hidden="true" />
                   <span>Data Table & Profiles</span>
                 </button>
                 <button
                   id="tab-insights"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'insights'}
+                  aria-controls="panel-insights"
                   className={`tab-btn ${activeTab === 'insights' ? 'active' : ''}`}
                   onClick={() => setActiveTab('insights')}
                 >
-                  <Sparkles size={15} />
+                  <Sparkles size={15} aria-hidden="true" />
                   <span>Synthesized Insights ({datasetData.summary?.insights?.length || 0})</span>
                 </button>
                 <button
                   id="tab-quality"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'quality'}
+                  aria-controls="panel-quality"
                   className={`tab-btn ${activeTab === 'quality' ? 'active' : ''}`}
                   onClick={() => setActiveTab('quality')}
                 >
-                  <ShieldCheck size={15} />
+                  <ShieldCheck size={15} aria-hidden="true" />
                   <span>Data Quality & Cleaning</span>
                 </button>
               </div>
@@ -220,38 +239,31 @@ export default function App() {
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   id="btn-workspace-export-analysis"
-                  className="btn btn-primary"
+                  type="button"
+                  className="btn btn-emerald"
                   onClick={() => setIsReportModalOpen(true)}
-                  style={{
-                    fontSize: '0.78rem',
-                    padding: '6px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: 'linear-gradient(135deg, #10B981, #0EA5E9)',
-                    border: 'none',
-                    color: '#ffffff',
-                    fontWeight: 600,
-                    boxShadow: '0 0 10px rgba(16, 185, 129, 0.25)'
-                  }}
+                  aria-label="Export analysis report"
+                  style={{ minHeight: '34px', fontSize: '0.8rem' }}
                 >
-                  <Download size={13} />
-                  <span>Export Analysis</span>
+                  <Download size={14} aria-hidden="true" />
+                  <span>Export Report</span>
                 </button>
                 <button
+                  type="button"
                   className="btn btn-secondary"
                   onClick={handleReset}
-                  style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                  aria-label="Switch file to upload another dataset"
+                  style={{ minHeight: '34px', fontSize: '0.8rem' }}
                 >
-                  <RefreshCw size={12} />
+                  <RefreshCw size={13} aria-hidden="true" />
                   <span>Switch File</span>
                 </button>
               </div>
             </div>
 
-            {/* Active Tab View */}
+            {/* Active Tab Panels */}
             {activeTab === 'overview' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <InsightsTab summary={datasetData.summary} />
                 <VisualizationsTab
                   sessionId={datasetData.session_id}
@@ -264,47 +276,55 @@ export default function App() {
             )}
 
             {activeTab === 'visualizations' && (
-              <VisualizationsTab
-                sessionId={datasetData.session_id}
-                charts={datasetData.charts}
-                columnsInfo={datasetData.summary.columns}
-                numericalCols={datasetData.summary.numerical_columns}
-                categoricalCols={datasetData.summary.categorical_columns}
-              />
+              <div id="panel-visualizations" role="tabpanel" aria-labelledby="tab-visualizations">
+                <VisualizationsTab
+                  sessionId={datasetData.session_id}
+                  charts={datasetData.charts}
+                  columnsInfo={datasetData.summary.columns}
+                  numericalCols={datasetData.summary.numerical_columns}
+                  categoricalCols={datasetData.summary.categorical_columns}
+                />
+              </div>
             )}
 
             {activeTab === 'preview' && (
-              <DataPreviewTab
-                sessionId={datasetData.session_id}
-                summary={datasetData.summary}
-                initialPreview={datasetData.preview}
-                initialColumns={datasetData.columns}
-                onDownloadDataset={handleDownloadDataset}
-              />
+              <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+                <DataPreviewTab
+                  sessionId={datasetData.session_id}
+                  summary={datasetData.summary}
+                  initialPreview={datasetData.preview}
+                  initialColumns={datasetData.columns}
+                  onDownloadDataset={handleDownloadDataset}
+                />
+              </div>
             )}
 
             {activeTab === 'insights' && (
-              <InsightsTab summary={datasetData.summary} />
+              <div id="panel-insights" role="tabpanel" aria-labelledby="tab-insights">
+                <InsightsTab summary={datasetData.summary} />
+              </div>
             )}
 
             {activeTab === 'quality' && (
-              <DataQualityTab
-                sessionId={datasetData.session_id}
-                summary={datasetData.summary}
-                onCleanComplete={handleCleanComplete}
-              />
+              <div id="panel-quality" role="tabpanel" aria-labelledby="tab-quality">
+                <DataQualityTab
+                  sessionId={datasetData.session_id}
+                  summary={datasetData.summary}
+                  onCleanComplete={handleCleanComplete}
+                />
+              </div>
             )}
           </div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-main)', padding: '14px 28px', textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-dim)', position: 'relative', zIndex: 2 }}>
-        DataFlow &bull; Python Data Science Platform (FastAPI · Pandas · NumPy · Matplotlib) &bull; Production Architecture
+      {/* Semantic Footer */}
+      <footer style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-main)', padding: '16px 28px', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-dim)', position: 'relative', zIndex: 2 }}>
+        <span translate="no">DataFlow</span> · Python Statistical Platform (<span translate="no">FastAPI · Pandas · NumPy · Matplotlib</span>)
       </footer>
 
-      {/* Report Modal */}
-      {datasetData && (
+      {/* Accessible Report Modal */}
+      {datasetData ? (
         <ReportModal
           isOpen={isReportModalOpen}
           onClose={() => setIsReportModalOpen(false)}
@@ -312,7 +332,7 @@ export default function App() {
           filename={datasetData.filename}
           charts={datasetData.charts}
         />
-      )}
+      ) : null}
     </div>
   );
 }

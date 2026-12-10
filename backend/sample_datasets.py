@@ -108,8 +108,19 @@ def generate_sample_datasets():
         })
     df_hr = pd.DataFrame(hr_records)
 
-    return {
+    samples = {
         'ecommerce': df_ecommerce,
         'saas': df_saas,
         'hr': df_hr
     }
+
+    import os
+    construction_path = os.path.join(os.path.dirname(__file__), 'data', 'construction_numeric_dataset.xlsx')
+    if os.path.exists(construction_path):
+        try:
+            df_construction = pd.read_excel(construction_path)
+            samples['construction'] = df_construction
+        except Exception as e:
+            print("Failed to load construction dataset:", e)
+
+    return samples

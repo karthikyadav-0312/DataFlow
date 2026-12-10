@@ -4,7 +4,6 @@ import { BarChart2, FileSpreadsheet, Download, RefreshCw, Terminal, Upload, Acti
 export default function Header({ 
   currentFilename, 
   onReset, 
-  onDownloadDataset, 
   onExportReport,
   hasDataset,
   isLoading,
@@ -12,7 +11,7 @@ export default function Header({
   return (
     <header style={{
       borderBottom: '1px solid var(--border-subtle)',
-      background: 'rgba(11, 18, 32, 0.88)',
+      background: 'rgba(11, 17, 30, 0.92)',
       backdropFilter: 'blur(12px)',
       position: 'sticky',
       top: 0,
@@ -29,14 +28,25 @@ export default function Header({
         gap: '14px',
       }}>
         {/* Brand */}
-        <div 
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }} 
+        <button 
+          type="button"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            background: 'none',
+            border: 'none',
+            padding: '4px',
+            cursor: 'pointer',
+            textAlign: 'left',
+            borderRadius: 'var(--radius-sm)',
+          }} 
           onClick={onReset}
-          title="Return to Dataset Upload"
+          aria-label="DataFlow home - Upload new dataset"
         >
           <div style={{
-            width: '34px',
-            height: '34px',
+            width: '36px',
+            height: '36px',
             borderRadius: 'var(--radius-sm)',
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
@@ -44,185 +54,216 @@ export default function Header({
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-            <BarChart2 size={18} color="var(--accent-blue)" />
+            <BarChart2 size={19} color="var(--accent-primary)" aria-hidden="true" />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '1.05rem', fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--text-main)' }}>
+              <span 
+                translate="no" 
+                style={{ fontSize: '1.05rem', fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--text-main)' }}
+              >
                 DataFlow
               </span>
               <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>
-                v2.0 · Python
+                v2.0
               </span>
             </div>
-            <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.01em' }}>
-              Pandas · NumPy · Matplotlib Engine
+            <p 
+              translate="no" 
+              style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.01em' }}
+            >
+              Pandas · NumPy · Matplotlib
             </p>
           </div>
-        </div>
+        </button>
 
-        {/* Workflow breadcrumb with dynamic color highlighting */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-subtle)',
-          padding: '4px 10px',
-          borderRadius: 'var(--radius-sm)',
-          fontSize: '0.74rem',
-          fontFamily: 'var(--font-mono)'
-        }} className="desktop-workflow">
-          {/* Step 1: Upload (Highlighted initially and on upload screen) */}
-          <span style={{
-            display: 'inline-flex',
+        {/* Workflow breadcrumb navigation */}
+        <nav 
+          aria-label="Analysis pipeline steps"
+          style={{
+            display: 'flex',
             alignItems: 'center',
-            gap: '5px',
-            padding: '3px 8px',
-            borderRadius: '4px',
-            fontWeight: 600,
-            background: !hasDataset && !isLoading 
-              ? 'rgba(56, 189, 248, 0.16)' 
-              : hasDataset 
-              ? 'rgba(45, 212, 167, 0.12)' 
-              : 'transparent',
-            border: !hasDataset && !isLoading 
-              ? '1px solid rgba(56, 189, 248, 0.5)' 
-              : hasDataset 
-              ? '1px solid rgba(45, 212, 167, 0.3)' 
-              : '1px solid transparent',
-            color: !hasDataset && !isLoading 
-              ? '#38BDF8' 
-              : hasDataset 
-              ? '#2DD4A7' 
-              : 'var(--text-dim)',
-            transition: 'all 0.25s ease'
+            gap: '6px',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
+            padding: '4px 8px',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: '0.76rem',
+            fontFamily: 'var(--font-mono)'
           }}
-          className={!hasDataset && !isLoading ? 'pulse-glow-upload' : ''}
+        >
+          {/* Step 1: Upload */}
+          <span 
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 8px',
+              borderRadius: 'var(--radius-xs)',
+              fontWeight: 600,
+              background: !hasDataset && !isLoading 
+                ? 'var(--accent-primary-subtle)' 
+                : hasDataset 
+                ? 'var(--accent-emerald-subtle)' 
+                : 'transparent',
+              border: !hasDataset && !isLoading 
+                ? '1px solid var(--accent-primary-border)' 
+                : hasDataset 
+                ? '1px solid var(--accent-emerald-border)' 
+                : '1px solid transparent',
+              color: !hasDataset && !isLoading 
+                ? 'var(--accent-primary)' 
+                : hasDataset 
+                ? 'var(--accent-emerald)' 
+                : 'var(--text-dim)',
+            }}
           >
-            {hasDataset ? <CheckCircle2 size={13} color="#2DD4A7" /> : <Upload size={13} />}
+            {hasDataset ? <CheckCircle2 size={13} aria-hidden="true" /> : <Upload size={13} aria-hidden="true" />}
             <span>1. Upload</span>
           </span>
 
-          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }}>/</span>
+          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }} aria-hidden="true">/</span>
 
-          {/* Step 2: Analyze (Colour changes dramatically when analyzing) */}
-          <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            padding: '3px 8px',
-            borderRadius: '4px',
-            fontWeight: 600,
-            background: isLoading 
-              ? 'rgba(245, 158, 11, 0.22)' 
-              : hasDataset 
-              ? 'rgba(45, 212, 167, 0.12)' 
-              : 'transparent',
-            border: isLoading 
-              ? '1px solid #F59E0B' 
-              : hasDataset 
-              ? '1px solid rgba(45, 212, 167, 0.3)' 
-              : '1px solid transparent',
-            color: isLoading 
-              ? '#FBBF24' 
-              : hasDataset 
-              ? '#2DD4A7' 
-              : 'var(--text-dim)',
-            transition: 'all 0.25s ease'
-          }}
-          className={isLoading ? 'pulse-glow-analyze' : ''}
+          {/* Step 2: Analyze */}
+          <span 
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 8px',
+              borderRadius: 'var(--radius-xs)',
+              fontWeight: 600,
+              background: isLoading 
+                ? 'var(--accent-amber-subtle)' 
+                : hasDataset 
+                ? 'var(--accent-emerald-subtle)' 
+                : 'transparent',
+              border: isLoading 
+                ? '1px solid var(--accent-amber-border)' 
+                : hasDataset 
+                ? '1px solid var(--accent-emerald-border)' 
+                : '1px solid transparent',
+              color: isLoading 
+                ? 'var(--accent-amber)' 
+                : hasDataset 
+                ? 'var(--accent-emerald)' 
+                : 'var(--text-dim)',
+            }}
           >
             {isLoading ? (
-              <Activity size={13} className="spin-slow" color="#F59E0B" />
+              <span className="spinner" style={{ width: '12px', height: '12px' }} aria-hidden="true" />
             ) : hasDataset ? (
-              <CheckCircle2 size={13} color="#2DD4A7" />
+              <CheckCircle2 size={13} aria-hidden="true" />
             ) : (
-              <Activity size={13} />
+              <Activity size={13} aria-hidden="true" />
             )}
             <span>{isLoading ? '2. Analyzing...' : '2. Analyze'}</span>
           </span>
 
-          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }}>/</span>
+          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }} aria-hidden="true">/</span>
 
           {/* Step 3: Insights */}
-          <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            padding: '3px 8px',
-            borderRadius: '4px',
-            fontWeight: hasDataset ? 600 : 400,
-            color: hasDataset ? '#A78BFA' : 'var(--text-dim)',
-            background: hasDataset ? 'rgba(167, 139, 250, 0.12)' : 'transparent',
-            border: hasDataset ? '1px solid rgba(167, 139, 250, 0.3)' : '1px solid transparent'
-          }}>
-            <Sparkles size={13} />
-            <span>3. Insights</span>
-          </span>
-
-          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }}>/</span>
-
-          {/* Step 4: Export (Clickable and highlighted when analysis is ready) */}
           <span 
-            onClick={hasDataset ? onExportReport : undefined}
-            title={hasDataset ? 'Click to Export Given Analysis' : 'Analysis not ready yet'}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '5px',
-              padding: '3px 8px',
-              borderRadius: '4px',
-              fontWeight: 600,
-              cursor: hasDataset ? 'pointer' : 'default',
-              color: hasDataset ? '#2DD4A7' : 'var(--text-dim)',
-              background: hasDataset ? 'rgba(45, 212, 167, 0.18)' : 'transparent',
-              border: hasDataset ? '1px solid rgba(45, 212, 167, 0.5)' : '1px solid transparent',
-              boxShadow: hasDataset ? '0 0 10px rgba(45, 212, 167, 0.25)' : 'none',
-              transition: 'all 0.2s ease'
+              gap: '6px',
+              padding: '4px 8px',
+              borderRadius: 'var(--radius-xs)',
+              fontWeight: hasDataset ? 600 : 400,
+              color: hasDataset ? 'var(--text-main)' : 'var(--text-dim)',
+              background: hasDataset ? 'var(--bg-surface)' : 'transparent',
+              border: hasDataset ? '1px solid var(--border-subtle)' : '1px solid transparent'
             }}
           >
-            <Download size={13} />
-            <span>4. Export</span>
+            <Sparkles size={13} aria-hidden="true" />
+            <span>3. Insights</span>
           </span>
-        </div>
+
+          <span style={{ color: 'var(--border-subtle)', fontSize: '0.7rem' }} aria-hidden="true">/</span>
+
+          {/* Step 4: Export */}
+          {hasDataset ? (
+            <button
+              type="button"
+              onClick={onExportReport}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 8px',
+                borderRadius: 'var(--radius-xs)',
+                fontWeight: 600,
+                cursor: 'pointer',
+                color: 'var(--accent-emerald)',
+                background: 'var(--accent-emerald-subtle)',
+                border: '1px solid var(--accent-emerald-border)',
+                fontFamily: 'inherit',
+                fontSize: 'inherit'
+              }}
+              aria-label="Open export report dialog"
+            >
+              <Download size={13} aria-hidden="true" />
+              <span>4. Export</span>
+            </button>
+          ) : (
+            <span 
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 8px',
+                borderRadius: 'var(--radius-xs)',
+                color: 'var(--text-dim)',
+              }}
+            >
+              <Download size={13} aria-hidden="true" />
+              <span>4. Export</span>
+            </span>
+          )}
+        </nav>
 
         {/* Action Controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           {isLoading ? (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '6px 14px',
-              background: 'rgba(245, 158, 11, 0.15)',
-              border: '1px solid rgba(245, 158, 11, 0.5)',
-              borderRadius: 'var(--radius-sm)',
-              color: '#FBBF24',
-              fontSize: '0.78rem',
-              fontWeight: 600
-            }} className="pulse-glow-analyze">
-              <Activity size={14} className="spin-slow" color="#F59E0B" />
-              <span>Analyzing Dataset...</span>
-            </div>
-          ) : hasDataset ? (
-            <>
-              <div style={{
+            <div 
+              style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '5px 10px',
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
+                padding: '6px 14px',
+                background: 'var(--accent-amber-subtle)',
+                border: '1px solid var(--accent-amber-border)',
                 borderRadius: 'var(--radius-sm)',
-                fontSize: '0.78rem',
-                color: 'var(--text-muted)',
-                maxWidth: '220px',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
-              }}>
-                <FileSpreadsheet size={14} color="var(--accent-emerald)" />
+                color: 'var(--accent-amber)',
+                fontSize: '0.8rem',
+                fontWeight: 600
+              }}
+            >
+              <span className="spinner" style={{ width: '13px', height: '13px' }} aria-hidden="true" />
+              <span>Evaluating dataset...</span>
+            </div>
+          ) : hasDataset ? (
+            <>
+              <div 
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 12px',
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: '0.8rem',
+                  color: 'var(--text-muted)',
+                  maxWidth: '220px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap'
+                }}
+                title={currentFilename}
+              >
+                <FileSpreadsheet size={15} color="var(--accent-emerald)" aria-hidden="true" />
                 <span style={{ color: 'var(--text-main)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {currentFilename}
                 </span>
@@ -230,40 +271,28 @@ export default function Header({
 
               <button
                 id="btn-header-export-report"
-                className="btn btn-primary"
+                className="btn btn-emerald"
                 onClick={onExportReport}
-                title="Export given analysis in HTML, PDF, Markdown, or JSON formats"
-                style={{
-                  background: 'linear-gradient(135deg, #10B981, #0EA5E9)',
-                  border: 'none',
-                  color: '#ffffff',
-                  fontWeight: 600,
-                  fontSize: '0.8rem',
-                  padding: '7px 14px',
-                  boxShadow: '0 0 14px rgba(16, 185, 129, 0.35)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
+                aria-label="Export complete analysis report"
               >
-                <Download size={14} />
-                <span>Export Analysis</span>
+                <Download size={14} aria-hidden="true" />
+                <span>Export Report</span>
               </button>
 
               <button 
                 id="btn-header-reset"
                 className="btn btn-secondary" 
                 onClick={onReset}
-                title="Upload or analyze another dataset"
+                aria-label="Upload a different dataset"
               >
-                <RefreshCw size={13} />
-                <span>New Dataset</span>
+                <RefreshCw size={13} aria-hidden="true" />
+                <span>Switch File</span>
               </button>
             </>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              <Terminal size={14} color="var(--accent-blue)" />
-              <span>Ready for CSV & Excel files</span>
+              <Terminal size={14} color="var(--accent-primary)" aria-hidden="true" />
+              <span translate="no">CSV & Excel Analysis Engine</span>
             </div>
           )}
         </div>
