@@ -6,5 +6,7 @@ venv/
 node_modules/
 dist/
 .DS_Store
+.vercel
 .agents/
 skills-lock.json
+.env*
